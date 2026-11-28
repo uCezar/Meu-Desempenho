@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
     <title>Cadastro</title>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 <body>
     <h1>Bem-vindo!</h1>
     <h2>Faça seu cadastro</h2>
-    <form action="#" method="POST">
+    <form id="form-cadastro" action="#" method="POST">
         <label for="nome">Nome:</label>
         <br>
         <input
@@ -53,6 +54,7 @@
             required
         >
         <br><br>
+        <p id="mensagem-senha"></p>
         <button type="submit">Cadastrar</button>
     </form>
 
