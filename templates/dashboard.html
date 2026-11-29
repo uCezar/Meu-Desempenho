@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do Aluno | Meu Desempenho</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Meu Desempenho</h2>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active">
+                Início
+            </a>
+
+            <a href="{{ url_for('disciplinas') }}">
+                Disciplinas
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                Desempenho
+            </a>
+        </nav>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout">
+            Sair da conta
+        </a>
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+
+        <!-- BOAS-VINDAS -->
+        <section class="boas-vindas">
+            <div>
+                <p class="eyebrow">PAINEL DO ALUNO</p>
+
+                <h1>
+                    Olá, {{ current_user.nome.split(' ')[0] }}!
+                </h1>
+
+                <p class="muted">
+                    {{ current_user.escola.nome }}
+                    · Acompanhe seu progresso escolar.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- RESUMO GERAL -->
+        <section class="resumo">
+            <div class="card">
+                <h3>Média geral</h3>
+                <p>{{ media_geral }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Disciplinas</h3>
+                <p>{{ total_disciplinas }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Meta anual</h3>
+                <p>24 pontos</p>
+            </div>
+        </section>
+
+        <!-- PROGRESSO ANUAL -->
+        <section class="progresso">
+
+            <h2>Minha evolução</h2>
+
+            <p>
+                Pontuação acumulada:
+                {{ pontos_anuais }} / 24
+            </p>
+
+            <div class="barra-progresso">
+                <div class="progresso-preenchido"
+                     style="width: {{ percentual_meta }}%;">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DISCIPLINAS -->
+        <section class="disciplinas">
+            <div class="section-header">
+                <h2>Minhas disciplinas</h2>
+
+                <a href="{{ url_for('disciplinas') }}">
+                    Ver todas
+                </a>
+            </div>
+
+            {% if disciplinas %}
+
+                <div class="lista-disciplinas">
+
+                    {% for disciplina in disciplinas %}
+
+                        <div class="card-disciplina">
+
+                            <h3>{{ disciplina.nome }}</h3>
+
+                            <p>
+                                Média:
+                                {{ disciplina.media }}
+                            </p>
+
+                            <a href="{{ url_for('detalhes_disciplina', disciplina_id=disciplina.id) }}">
+                                Ver avaliações
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    Você ainda não cadastrou nenhuma disciplina.
+                </p>
+
+                <a href="{{ url_for('disciplinas') }}">
+                    Adicionar disciplina
+                </a>
+
+            {% endif %}
+
+        </section>
+
+        <!-- DESEMPENHO POR BIMESTRE -->
+        <section class="bimestres">
+            <h2>Meu desempenho por bimestre</h2>
+            <div class="lista-bimestres">
+
+                {% for bimestre in bimestres %}
+
+                    <div class="card-bimestre">
+
+                        <h3>{{ bimestre.nome }}</h3>
+
+                        <p>
+                            {{ bimestre.media }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        </section>
+    </main>
+  
+</body>
+</html>

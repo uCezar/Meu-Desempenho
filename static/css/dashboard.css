@@ -1,0 +1,302 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5fa;
+    color: #263653;
+    min-height: 100vh;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* BOAS-VINDAS */
+.boas-vindas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.eyebrow {
+    color: #4568dc;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.boas-vindas h1 {
+    color: #263653;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: #778397;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* BOTÕES */
+.botao {
+    display: inline-block;
+    padding: 13px 20px;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.botao.principal {
+    background: #4568dc;
+    color: #ffffff;
+}
+
+.botao.principal:hover {
+    background: #3452b5;
+    transform: translateY(-2px);
+}
+
+/* INFORMAÇÕES DA META */
+.nota-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background: #eaf0ff;
+    border-left: 4px solid #4568dc;
+
+    padding: 18px 22px;
+    margin: 25px 0 35px;
+
+    border-radius: 8px;
+}
+
+.nota-info strong {
+    color: #263f99;
+    font-size: 15px;
+}
+
+.nota-info span {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* TÍTULO DA SEÇÃO */
+.section-title {
+    color: #263653;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* LISTA DE DISCIPLINAS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* CARTÃO DA DISCIPLINA */
+.card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* PARTE SUPERIOR DO CARTÃO */
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    margin-bottom: 25px;
+}
+
+.card-top h3 {
+    color: #263653;
+    font-size: 17px;
+}
+
+.tag {
+    background: #edf1fb;
+    color: #4568dc;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* PONTUAÇÃO */
+.numero-grande {
+    color: #263653;
+    font-size: 32px;
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+.numero-grande small {
+    color: #8993a5;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* BARRA DE PROGRESSO */
+.progress {
+    width: 100%;
+    height: 9px;
+
+    background: #e8ecf4;
+    border-radius: 10px;
+    overflow: hidden;
+
+    margin-bottom: 15px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+
+    background: #4568dc;
+    border-radius: 10px;
+
+    transition: width 0.4s;
+}
+
+/* STATUS */
+.status {
+    color: #778397;
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+}
+
+.status.positivo {
+    color: #218653;
+    font-weight: bold;
+}
+
+/* LINK DAS AVALIAÇÕES */
+.text-link {
+    display: inline-block;
+
+    color: #4568dc;
+    font-size: 14px;
+    font-weight: bold;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: #263f99;
+}
+
+/* QUANDO NÃO HÁ DISCIPLINAS */
+.vazio {
+    background: #ffffff;
+    padding: 45px 25px;
+
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.vazio h3 {
+    color: #263653;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.vazio p {
+    color: #778397;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* OBSERVAÇÃO FINAL */
+.observacao {
+    color: #8993a5;
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+        padding: 22px 0;
+    }
+
+    .boas-vindas {
+        padding: 22px;
+        align-items: flex-start;
+    }
+
+    .boas-vindas h1 {
+        font-size: 24px;
+    }
+
+    .boas-vindas .botao {
+        width: 100%;
+    }
+
+    .nota-info {
+        padding: 16px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 21px;
+    }
+}
