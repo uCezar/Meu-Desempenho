@@ -1,70 +1,162 @@
-/* Configurações gerais */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-body{
-    color: white;
+body {
+    color: #ffffff;
 }
 
-.containerPai{
+.containerPai {
     width: 100%;
     height: 100vh;
-    background-color: black;
+    background-color: #0d0d12;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
-card{
+.card {
     width: 80%;
-    height: 90vh;
-    background-color: rgba(255 255 255 / .1 );
+    max-width: 950px;
+    height: 80vh;
+    max-height: 600px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 32px;
-    padding: 32px 20px;
     display: flex;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.esquerda,
+.direita {
+    width: 50%;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
 }
 
-.esquerda, .direita{
-width: 50%;
-height: 100%;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
+.direita {
+    background: linear-gradient(135deg, #4568dc, #263f99);
 }
 
-.formLogin, .facaLogin, .formCadastro, .facaCadastro{
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
+.formLogin,
+.facaCadastro {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
-form{
+.facaLogin,
+.formCadastro {
+    display: none;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 28px;
+    max-width: 300px;
+}
+
+form {
+    width: 100%;
+    max-width: 320px;
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-input{
-    padding: 12px 20px;
+input {
+    width: 100%;
+    padding: 13px 18px;
     border-radius: 12px;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
 }
 
-button{
-    padding: 12px 20px;
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+    border-color: #4568dc;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+form button {
+    padding: 13px 28px;
     border-radius: 12px;
     border: none;
     outline: none;
+    background-color: #4568dc;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-h2{
-    margin-bottom: 32px;
+form button:hover {
+    background-color: #3452b5;
+}
+
+.facaCadastro a,
+.btn-link {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 12px;
+    border: 2px solid #ffffff;
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.facaCadastro a:hover,
+.btn-link:hover {
+    background-color: #ffffff;
+    color: #263f99;
+}
+
+@media (max-width: 768px) {
+    .card {
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+        width: 95%;
+    }
+
+    .esquerda,
+    .direita {
+        width: 100%;
+        padding: 30px 20px;
+    }
 }
