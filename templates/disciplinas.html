@@ -1,33 +1,174 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Disciplinas | Meu Desempenho</title>
-
-    <!--
-        TAREFA:
-        - Criar página para visualizar as disciplinas do aluno.
-        - Criar menu de navegação.
-        - Mostrar todas as disciplinas cadastradas.
-        - Mostrar o nome e a média de cada disciplina.
-        - Criar botão para adicionar disciplina.
-        - Criar opção para acessar os detalhes de cada disciplina.
-        - Criar mensagem caso o aluno ainda não tenha disciplinas.
-        - Conectar CSS e JavaScript.
-    -->
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/disciplinas.css') }}">
 </head>
 <body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Meu Desempenho</h2>
+        </div>
 
-    <!-- MENU DE NAVEGAÇÃO -->
+        <nav>
+            <!-- Substituir os # pelas rotas corretas do Flask -->
+            <a href="{{ url_for('dashboard.inicio') }}"
+               class="active">
+                Início
+            </a>
+          
+            <a href="#" class="active">Disciplinas</a>
+          
+            <a href="#">Desempenho</a>
 
-    <!-- TÍTULO DA PÁGINA -->
+            <a href="{{ url_for('auth.sair') }}" class="logout">
+            Sair da conta
+            </a>
+        </nav>
+    </aside>
 
-    <!-- BOTÃO DE ADICIONAR DISCIPLINA -->
+    <main class="container">
+        <header class="page-header">
 
-    <!-- LISTA DE DISCIPLINAS -->
+            <div>
+                <p class="eyebrow">ÁREA DO ALUNO</p>
+
+                <h1>Minhas disciplinas</h1>
+
+                <p class="subtitle">
+                    Acompanhe suas matérias e suas respectivas médias.
+                </p>
+            </div>
+          
+            <button type="button" id="abrirModal">
+                + Adicionar disciplina
+            </button>
+
+        </header>
+
+        <section class="resumo">
+
+            <div class="card-resumo">
+                <h3>Total de disciplinas</h3>
+
+                <p>{{ disciplinas|length }}</p>
+            </div>
+
+        </section>
+
+        <section class="disciplinas-section">
+            <h2>Minhas matérias</h2>
+
+            {% if disciplinas %}
+
+                <div class="lista-disciplinas">
+
+                    {% for disciplina in disciplinas %}
+
+                        <article class="card-disciplina">
+
+                            <div class="disciplina-info">
+
+                                <h3>{{ disciplina.nome }}</h3>
+
+                                <p>
+                                    Média atual:
+                                    <strong>
+                                        {{ disciplina.media|default('Ainda não calculada', true) }}
+                                    </strong>
+                                </p>
+
+                            </div>
+
+                            <!--
+                                AÇÃO:
+                                Ao clicar, o aluno deve acessar
+                                os detalhes da disciplina e visualizar
+                                suas avaliações e notas.
+
+                                Substituir o # pela rota correta do Flask.
+                            -->
+                            <a href="{{ url_for('disciplinas.detalhes', disciplina_id=disciplina.id) }}" class="btn-detalhes">Ver detalhes
+                            </a>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <!-- MENSAGEM QUANDO NÃO EXISTIREM DISCIPLINAS -->
+                <div class="estado-vazio">
+
+                    <h3>Nenhuma disciplina cadastrada</h3>
+
+                    <p>
+                        Você ainda não adicionou nenhuma disciplina.
+                        Comece cadastrando sua primeira matéria.
+                    </p>
+
+                    <button type="button" id="abrirModalVazio">
+                        Adicionar disciplina
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL PARA ADICIONAR DISCIPLINA -->
+    <dialog id="modalDisciplina">
+        <div class="modal-content">
+
+            <h2>Adicionar disciplina</h2>
+
+            <p>
+                Informe o nome da disciplina que deseja cadastrar.
+            </p>
+
+            <!--
+                O responsável pelo back-end deverá definir
+                a rota que receberá este formulário.
+            -->
+            <form action="#" method="POST">
+
+                <label for="nome">Nome da disciplina</label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Ex.: Matemática"
+                    required
+                >
+
+                <div class="modal-botoes">
+
+                    <button type="submit">
+                        Salvar disciplina
+                    </button>
+
+                    <button type="button" id="fecharModal">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+      
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

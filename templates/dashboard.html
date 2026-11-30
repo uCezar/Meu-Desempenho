@@ -6,39 +6,227 @@
 
     <title>Painel do Aluno | Meu Desempenho</title>
 
-    <!--
-        TAREFA:
-        - Criar o painel principal do aluno.
-        - Criar menu de navegação.
-        - Mostrar saudação com o nome do aluno.
-        - Mostrar o nome da escola.
-        - Criar cartões com:
-            * Média geral.
-            * Quantidade de disciplinas.
-            * Progresso da meta anual.
-        - Criar barra de progresso da meta de 24 pontos.
-        - Mostrar resumo das disciplinas cadastradas.
-        - Mostrar médias por bimestre.
-        - Criar atalhos para disciplinas e desempenho.
-        - Adicionar opção de sair da conta.
-        - Conectar CSS e JavaScript.
-    -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
 
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/notificacoes.css', v=3) }}">
 </head>
 <body>
-  <h1>oi</h1>
 
-    <!-- MENU DE NAVEGAÇÃO -->
+    <!-- ÁREA DAS NOTIFICAÇÕES -->
+    <div id="notificacoes" aria-live="polite"></div>
 
-    <!-- ÁREA DE BOAS-VINDAS -->
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
 
-    <!-- CARTÕES DE RESUMO -->
+        <div class="logo">
+            <h2>Meu Desempenho</h2>
+        </div>
 
-    <!-- PROGRESSO DA META ANUAL -->
+        <nav>
 
-    <!-- RESUMO DAS DISCIPLINAS -->
+            <a href="{{ url_for('dashboard.inicio') }}" class="active">
+                Início
+            </a>
 
-    <!-- DESEMPENHO POR BIMESTRE -->
+            <a href="{{ url_for('disciplinas.listar') }}" class="active">
+                Disciplinas
+            </a>
+
+            <a href="#">
+                Desempenho
+            </a>
+
+            <a href="{{ url_for('auth.sair') }}" class="logout">
+                Sair da conta
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+
+        <section class="boas-vindas">
+
+            <div>
+
+                <p class="eyebrow">
+                    PAINEL DO ALUNO
+                </p>
+
+                <h1>
+                    Olá, {{ current_user.nome.split(' ')[0] }}!
+                </h1>
+
+                <p class="muted">
+                    Acompanhe seu progresso escolar.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RESUMO -->
+        <section class="resumo">
+
+            <div class="card">
+                <h3>Média geral</h3>
+                <p>{{ media_geral|default('—') }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Disciplinas</h3>
+                <p>{{ total_disciplinas|default(0) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Meta anual</h3>
+                <p>24 pontos</p>
+            </div>
+
+        </section>
+
+        <!-- PROGRESSO -->
+        <section class="progresso">
+
+            <div class="section-header">
+                <h2>Minha evolução</h2>
+            </div>
+
+            <p>
+                Pontuação acumulada:
+
+                <strong>
+                    {{ pontos_anuais|default(0) }} / 24
+                </strong>
+            </p>
+
+            <div class="barra-progresso">
+
+                <div
+                    class="progresso-preenchido"
+                    style="width: {{ percentual_meta|default(0) }}%;">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DISCIPLINAS -->
+        <section class="disciplinas">
+
+            <div class="section-header">
+
+                <h2>Minhas disciplinas</h2>
+
+                <a href="#">
+                    Ver todas
+                </a>
+
+            </div>
+
+            {% if disciplinas %}
+
+                <div class="lista-disciplinas">
+
+                    {% for disciplina in disciplinas %}
+
+                        <article class="card-disciplina">
+
+                            <h3>
+                                {{ disciplina.nome }}
+                            </h3>
+
+                            <p>
+                                Média:
+
+                                <strong>
+                                    {{ disciplina.media|default('—', true) }}
+                                </strong>
+                            </p>
+
+                            <a href="#">
+                                Ver avaliações
+                            </a>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="estado-vazio">
+
+                    <h3>Nenhuma disciplina cadastrada</h3>
+
+                    <p>
+                        Adicione suas disciplinas para começar
+                        a acompanhar seu desempenho.
+                    </p>
+
+                    <a href="{{ url_for('disciplinas.listar') }}" class="active">
+                        Adicionar disciplina
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- DESEMPENHO POR BIMESTRE -->
+        <section class="bimestres">
+
+            <h2>Meu desempenho por bimestre</h2>
+
+            <div class="lista-bimestres">
+
+                {% for bimestre in bimestres|default([]) %}
+
+                    <article class="card-bimestre">
+
+                        <h3>
+                            {{ bimestre.nome }}
+                        </h3>
+
+                        <p>
+                            Média:
+
+                            <strong>
+                                {{ bimestre.media }}
+                            </strong>
+                        </p>
+
+                    </article>
+
+                {% else %}
+
+                    <p>
+                        Ainda não existem médias disponíveis.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MENSAGENS DO FLASK -->
+    <script id="flash-messages" type="application/json">
+        {{ get_flashed_messages(with_categories=true)|tojson }}
+    </script>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/notificacoes.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

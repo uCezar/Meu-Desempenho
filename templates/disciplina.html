@@ -4,40 +4,114 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Detalhes da Disciplina | Meu Desempenho</title>
+    <title>{{ disciplina.nome }} | Meu Desempenho</title>
 
-    <!--
-        TAREFA:
-        - Mostrar o nome da disciplina selecionada.
-        - Mostrar a média atual.
-        - Organizar as avaliações por bimestre.
-        - Mostrar as provas e atividades cadastradas.
-        - Mostrar a descrição, o tipo e a nota de cada avaliação.
-        - Criar botão para adicionar avaliação.
-        - Criar botão para editar cada avaliação.
-        - Criar opção para excluir avaliação, com confirmação.
-        - Permitir acesso à página de edição.
-        - Conectar CSS e JavaScript.
-    -->
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/disciplina.css') }}">
 </head>
+
 <body>
 
-    <!-- MENU DE NAVEGAÇÃO -->
+    <aside class="sidebar">
 
-    <!-- INFORMAÇÕES DA DISCIPLINA -->
+        <div class="logo">
+            <h2>Meu Desempenho</h2>
+        </div>
 
-    <!-- RESUMO DA MÉDIA -->
+        <nav>
+            <a href="{{ url_for('dashboard.inicio') }}" class="active">Início</a>
+            <a href="{{ url_for('disciplinas.listar') }}" class="active">Disciplinas</a>
+        </nav>
 
-    <!-- AVALIAÇÕES DO PRIMEIRO BIMESTRE -->
+        <a href="{{ url_for('auth.sair') }}" class="logout">
+            Sair da conta
+        </a>
 
-    <!-- AVALIAÇÕES DO SEGUNDO BIMESTRE -->
+    </aside>
 
-    <!-- AVALIAÇÕES DO TERCEIRO BIMESTRE -->
 
-    <!-- AVALIAÇÕES DO QUARTO BIMESTRE -->
+    <main class="container">
 
-    <!-- BOTÃO DE ADICIONAR AVALIAÇÃO -->
+        <header class="page-header">
+
+            <div>
+                <p class="eyebrow">MINHAS DISCIPLINAS</p>
+
+                <h1>{{ disciplina.nome }}</h1>
+
+                <p class="subtitle">
+                    Acompanhe seu desempenho nesta disciplina.
+                </p>
+            </div>
+
+            <a href="{{ url_for('disciplinas.listar') }}"
+               class="btn-voltar">
+                Voltar às disciplinas
+            </a>
+
+        </header>
+
+
+        <section class="resumo">
+
+            <div class="card-resumo">
+                <h3>Média atual</h3>
+
+                <p>{{ disciplina.media }}</p>
+            </div>
+
+            <div class="card-resumo">
+                <h3>Meta anual</h3>
+
+                <p>24 pontos</p>
+            </div>
+
+            <div class="card-resumo">
+                <h3>Situação</h3>
+
+                <p class="situacao-pendente">
+                    Em andamento
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="bimestres-section">
+
+            <div class="section-header">
+                <h2>Desempenho por bimestre</h2>
+
+                <p>
+                    Visualização demonstrativa das suas avaliações.
+                </p>
+            </div>
+
+            {% for numero in range(1, 5) %}
+
+                <article class="card-bimestre">
+
+                    <div class="bimestre-header">
+                        <h3>{{ numero }}º Bimestre</h3>
+
+                        <div class="media-bimestre">
+                            Sem notas cadastradas
+                        </div>
+                    </div>
+
+                    <div class="avaliacoes-vazias">
+                        <p>
+                            Nenhuma avaliação disponível neste bimestre.
+                        </p>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
 
 </body>
 </html>

@@ -1,23 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/notificacoes.css', v=3) }}">
 
     <title>Login | Meu Desempenho</title>
 </head>
 <body>
 
+    <!-- ÁREA DAS NOTIFICAÇÕES -->
+    <div id="notificacoes" aria-live="polite"></div>
+
     <section class="containerPai">
+
         <div class="card">
+
             <div class="esquerda">
+
                 <div class="formLogin">
+
                     <h2>Fazer Login</h2>
 
-                    <!-- Formulário conectado ao Flask -->
                     <form action="{{ url_for('auth.login') }}" method="POST">
 
                         <input
@@ -38,17 +47,6 @@
 
                     </form>
 
-                    <!-- Mensagens do Flask -->
-                    {% with mensagens = get_flashed_messages(with_categories=true) %}
-                        {% if mensagens %}
-                            {% for categoria, mensagem in mensagens %}
-                                <p class="mensagem {{ categoria }}">
-                                    {{ mensagem }}
-                                </p>
-                            {% endfor %}
-                        {% endif %}
-                    {% endwith %}
-
                 </div>
 
                 <div class="facaLogin">
@@ -63,23 +61,31 @@
                     <a href="{{ url_for('auth.login') }}" class="btn-link">
                         Fazer Login
                     </a>
+
                 </div>
+
             </div>
 
             <div class="direita">
+
                 <div class="formCadastro">
+
                     <h2>Cadastro</h2>
+
                     <p>
                         Ainda não possui uma conta?
                         Cadastre-se para começar a acompanhar
                         seu desempenho escolar.
                     </p>
+
                     <a href="{{ url_for('auth.cadastro') }}" class="btn-link">
                         Cadastrar
                     </a>
+
                 </div>
-              
+
                 <div class="facaCadastro">
+
                     <h2>Não tem <br> uma conta?</h2>
 
                     <p>Clique abaixo para criar sua conta!</p>
@@ -87,10 +93,24 @@
                     <a href="{{ url_for('auth.cadastro') }}" class="btn-link">
                         Cadastre-se
                     </a>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
+
+    <!-- MENSAGENS ENVIADAS PELO FLASK -->
+    <script id="flash-messages" type="application/json">
+        {{ get_flashed_messages(with_categories=true)|tojson }}
+    </script>
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+    <script src="{{ url_for('static', filename='js/notificacoes.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

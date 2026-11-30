@@ -84,7 +84,7 @@ input:focus {
     text-align: center;
 }
 
-button {
+form button {
     width: 100%;
     padding: 13px;
 
@@ -101,7 +101,7 @@ button {
     transition: 0.3s;
 }
 
-button:hover {
+form button:hover {
     background: #3452b5;
     transform: translateY(-1px);
 }
