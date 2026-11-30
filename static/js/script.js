@@ -8,7 +8,7 @@ let formulario = document.getElementById("form-cadastro");
 function validar_senha() {
     if (confirmar_senha.value === "") {
         mensagem.textContent = "";
-    } else if (confirmar_senha.value != senha.value) {
+    } else if (confirmar_senha.value !== senha.value) {
         mensagem.textContent = "As senhas não coincidem!";
     } else {
         mensagem.textContent = "";
@@ -18,15 +18,77 @@ function validar_senha() {
 // IMPEDIR CADASTRO INVÁLIDO
 
 function impedirCadastroinvalido(event) {
-    if (confirmar_senha.value != senha.value) {
+    if (confirmar_senha.value !== senha.value) {
         event.preventDefault();
         mensagem.textContent = "As senhas não coincidem!";
     }
 }
 
+// VALIDAR NOTAS CADASTRADAS
+
+function validarNotas(notas) {
+    if (!Array.isArray(notas)) {
+        return false;
+    }
+
+    for (let i = 0; i < notas.length; i++) {
+        if (
+            typeof notas[i] !== "number" ||
+            !Number.isFinite(notas[i]) ||
+            notas[i] < 0 ||
+            notas[i] > 10
+        ) {
+            return false;
+        }
+
+        let casasDecimais = String(notas[i]).split(".")[1];
+
+        if (casasDecimais && casasDecimais.length > 1) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// VALIDAR MÉDIAS CALCULADAS
+
+function validarMedias(medias) {
+    if (!Array.isArray(medias)) {
+        return false;
+    }
+
+    for (let i = 0; i < medias.length; i++) {
+        if (
+            typeof medias[i] !== "number" ||
+            !Number.isFinite(medias[i]) ||
+            medias[i] < 0 ||
+            medias[i] > 10
+        ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// FORMATAR MÉDIAS PARA EXIBIÇÃO
+
+function formatarMedia(media) {
+    if (typeof media !== "number" || !Number.isFinite(media)) {
+        return media;
+    }
+
+    return media.toFixed(1);
+}
+
 // CALCULAR MÉDIA BIMESTRAL
 
 function calcularMediaBimestral(notas) {
+    if (!validarNotas(notas)) {
+        return null;
+    }
+
     if (notas.length === 0) {
         return 0;
     }
@@ -43,8 +105,8 @@ function calcularMediaBimestral(notas) {
 // CALCULAR MÉDIA ANUAL
 
 function calcularMediaAnual(medias) {
-    if (medias.length === 0) {
-        return 0;
+    if (!validarMedias(medias) || medias.length > 4) {
+        return null;
     }
 
     let soma = 0;
@@ -53,12 +115,16 @@ function calcularMediaAnual(medias) {
         soma = soma + medias[i];
     }
 
-    return soma / medias.length;
+    return soma / 4;
 }
 
 // CALCULAR PONTOS QUE FALTAM PARA ATINGIR 24 NO ANO
 
 function calcularNotaRestanteMediaFinal(medias) {
+    if (!validarMedias(medias) || medias.length > 4) {
+        return null;
+    }
+
     let soma = 0;
 
     for (let i = 0; i < medias.length; i++) {
@@ -78,7 +144,20 @@ function calcularNotaRestanteMediaFinal(medias) {
 
 function calcularNotaRestante(medias, notas, totalAvaliacoes) {
 
-    // 1. Somar as médias dos outros bimestres
+    // 1. Validar os dados recebidos
+
+    if (
+        !validarMedias(medias) ||
+        !validarNotas(notas) ||
+        medias.length > 3 ||
+        !Number.isInteger(totalAvaliacoes) ||
+        totalAvaliacoes <= 0 ||
+        notas.length > totalAvaliacoes
+    ) {
+        return "Dados ou quantidade de avaliações inválidos!";
+    }
+
+    // 2. Somar as médias dos outros bimestres
 
     let somaMedias = 0;
 
@@ -86,11 +165,11 @@ function calcularNotaRestante(medias, notas, totalAvaliacoes) {
         somaMedias = somaMedias + medias[i];
     }
 
-    // 2. Descobrir a média necessária no bimestre atual
+    // 3. Descobrir a média necessária no bimestre atual
 
     let mediaNecessaria = 24 - somaMedias;
 
-    // 3. Somar as notas que o aluno já recebeu
+    // 4. Somar as notas que o aluno já recebeu
 
     let somaNotas = 0;
 
@@ -98,19 +177,15 @@ function calcularNotaRestante(medias, notas, totalAvaliacoes) {
         somaNotas = somaNotas + notas[i];
     }
 
-    // 4. Descobrir quantas avaliações ainda faltam
+    // 5. Descobrir quantas avaliações ainda faltam
 
     let avaliacoesRestantes = totalAvaliacoes - notas.length;
 
-    if (avaliacoesRestantes < 0 || totalAvaliacoes <= 0) {
-        return "Quantidade de avaliações inválida!";
-    }
-
-    // 5. Calcular quantos pontos ainda são necessários
+    // 6. Calcular quantos pontos ainda são necessários
 
     let pontosNecessarios = (mediaNecessaria * totalAvaliacoes) - somaNotas;
 
-    // 6. Verificar se todas as avaliações já foram realizadas
+    // 7. Verificar se todas as avaliações já foram realizadas
 
     if (avaliacoesRestantes === 0) {
         if (pontosNecessarios <= 0) {
@@ -120,17 +195,17 @@ function calcularNotaRestante(medias, notas, totalAvaliacoes) {
         }
     }
 
-    // 7. Calcular a média necessária nas avaliações restantes
+    // 8. Calcular a média necessária nas avaliações restantes
 
     let notaNecessaria = pontosNecessarios / avaliacoesRestantes;
 
-    // 8. Verificar se a meta já foi atingida
+    // 9. Verificar se a meta já foi atingida
 
     if (notaNecessaria <= 0) {
         return "Você já atingiu a média anual desejada!";
     }
 
-    // 9. Verificar se ainda é possível alcançar a média
+    // 10. Verificar se ainda é possível alcançar a média
 
     if (notaNecessaria > 10) {
         return "Não é mais possível atingir a média 6 com as avaliações restantes.";
@@ -146,6 +221,6 @@ if (senha && confirmar_senha && mensagem) {
     confirmar_senha.addEventListener("input", validar_senha);
 }
 
-if (formulario) {
+if (formulario && senha && confirmar_senha && mensagem) {
     formulario.addEventListener("submit", impedirCadastroinvalido);
 }
