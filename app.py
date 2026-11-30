@@ -1,10 +1,11 @@
 from pathlib import Path
-from flask import Flask
-from flask_login import LoginManager
+from flask import Flask, redirect, url_for
+from flask_login import LoginManager, current_user
 from config import Config
 from db import db
 
 login_manager = LoginManager()
+login_manager.login_view = "auth.login"
 
 
 def create_app():
@@ -16,16 +17,24 @@ def create_app():
     db.init_app(app)
     login_manager.init_app(app)
 
-    # Carregamento temporário de usuários
+    from models.usuario import Usuario
+
     @login_manager.user_loader
     def load_user(user_id):
-        return None
+        return db.session.get(Usuario, int(user_id))
 
     from routes.auth import auth_bp
     from routes.dashboard import dashboard_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
+
+    @app.route("/")
+    def index():
+        if current_user.is_authenticated:
+            return redirect(url_for("dashboard.inicio"))
+
+        return redirect(url_for("auth.login"))
 
     with app.app_context():
         db.create_all()
