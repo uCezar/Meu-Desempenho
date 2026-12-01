@@ -9,7 +9,6 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/disciplina.css') }}">
 </head>
-
 <body>
 
     <aside class="sidebar">
@@ -19,21 +18,32 @@
         </div>
 
         <nav>
-            <a href="{{ url_for('dashboard.inicio') }}" class="active">Início</a>
-            <a href="{{ url_for('disciplinas.listar') }}" class="active">Disciplinas</a>
-        </nav>
+            <a href="{{ url_for('dashboard.inicio') }}"
+               class="active">
+                Início
+            </a>
 
-        <a href="{{ url_for('auth.sair') }}" class="logout">
-            Sair da conta
-        </a>
+            <a href="{{ url_for('disciplinas.listar') }}"
+              class="MP">
+              Disciplinas
+            </a>
+          
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
+              class="active">
+              Desempenho
+            </a>
+
+            <a href="{{ url_for('auth.sair') }}"
+              class="logout">
+              Sair da conta
+            </a>
+        </nav>
 
     </aside>
 
 
     <main class="container">
-
         <header class="page-header">
-
             <div>
                 <p class="eyebrow">MINHAS DISCIPLINAS</p>
 
@@ -48,10 +58,8 @@
                class="btn-voltar">
                 Voltar às disciplinas
             </a>
-
         </header>
-
-
+      
         <section class="resumo">
 
             <div class="card-resumo">
@@ -78,7 +86,6 @@
 
 
         <section class="bimestres-section">
-
             <div class="section-header">
                 <h2>Desempenho por bimestre</h2>
 
@@ -90,7 +97,6 @@
             {% for numero in range(1, 5) %}
 
                 <article class="card-bimestre">
-
                     <div class="bimestre-header">
                         <h3>{{ numero }}º Bimestre</h3>
 
@@ -104,13 +110,11 @@
                             Nenhuma avaliação disponível neste bimestre.
                         </p>
                     </div>
-
                 </article>
 
             {% endfor %}
 
         </section>
-
     </main>
 
     <script src="{{ url_for('static', filename='js/api.js') }}"></script>

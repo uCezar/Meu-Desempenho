@@ -26,20 +26,24 @@
 
         <nav>
 
-            <a href="{{ url_for('dashboard.inicio') }}" class="active">
-                Início
+            <a href="{{ url_for('dashboard.inicio') }}"
+              class="MP">
+              Inicio
+              </a>
+
+            <a href="{{ url_for('disciplinas.listar') }}" 
+              class="active">
+              Disciplinas
             </a>
 
-            <a href="{{ url_for('disciplinas.listar') }}" class="active">
-                Disciplinas
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
+              class="active">
+              Desempenho
             </a>
 
-            <a href="#">
-                Desempenho
-            </a>
-
-            <a href="{{ url_for('auth.sair') }}" class="logout">
-                Sair da conta
+            <a href="{{ url_for('auth.sair') }}"
+              class="logout">
+              Sair da conta
             </a>
 
         </nav>
@@ -189,19 +193,16 @@
                 {% for bimestre in bimestres|default([]) %}
 
                     <article class="card-bimestre">
-
                         <h3>
                             {{ bimestre.nome }}
                         </h3>
 
                         <p>
                             Média:
-
                             <strong>
                                 {{ bimestre.media }}
                             </strong>
                         </p>
-
                     </article>
 
                 {% else %}
@@ -213,9 +214,7 @@
                 {% endfor %}
 
             </div>
-
         </section>
-
     </main>
 
     <!-- MENSAGENS DO FLASK -->

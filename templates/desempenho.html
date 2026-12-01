@@ -1,40 +1,79 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Meu Desempenho | Análise</title>
-
-    <!--
-        TAREFA:
-        - Criar página de análise do desempenho escolar.
-        - Mostrar média geral do aluno.
-        - Mostrar médias de cada bimestre.
-        - Criar gráfico de desempenho por bimestre.
-        - Criar gráfico comparando as disciplinas.
-        - Mostrar progresso em relação à meta anual de 24 pontos.
-        - Utilizar Chart.js para criar os gráficos.
-        - Criar mensagens informativas sobre o desempenho.
-        - Conectar CSS e JavaScript.
-    -->
-
-</head>
-<body>
-
-    <!-- MENU DE NAVEGAÇÃO -->
-
-    <!-- RESUMO DO DESEMPENHO -->
-
-    <!-- GRÁFICO POR BIMESTRE -->
-
-    <!-- GRÁFICO POR DISCIPLINA -->
-
-    <!-- PROGRESSO DA META ANUAL -->
-
-    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
-
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
-</body>
-</html>
+x<!DOCTYPE html> <html lang="pt-BR"> <head> <meta 
+    charset="UTF-8"> <meta name="viewport" 
+    content="width=device-width, 
+    initial-scale=1.0"> <title>Meu Desempenho | 
+    Desempenho</title> <link rel="stylesheet" 
+    href="{{ url_for('static', 
+    filename='css/desempenho.css') }}"> <script 
+    src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <script id="dados-desempenho" 
+    type="application/json">
+        {{ dados_desempenho | default({}, true) | 
+        tojson }}
+    </script> </head> <body> <!-- MENU DE 
+    NAVEGAÇÃO --> <aside class="sidebar">
+        <div class="logo"> <h2>Meu 
+            Desempenho</h2>
+        </div> <nav> <a href="{{ 
+            url_for('dashboard.inicio') }}">
+                Início </a> <a href="{{ 
+            url_for('disciplinas.listar') }}">
+                Disciplinas </a> <a href="{{ 
+            url_for('desempenho.pagina_desempenho') 
+            }}" class="active">
+                Desempenho </a> </nav> <a 
+        href="{{ url_for('auth.sair') }}" 
+        class="logout">
+            Sair da conta </a> </aside> <main 
+    class="container">
+        <header class="cabecalho"> <h1>Análise de 
+            desempenho</h1> <p>Acompanhe sua 
+            evolução escolar.</p>
+        </header> <!-- RESUMO DO DESEMPENHO --> 
+        <section class="resumo">
+            <div class="card"> <h3>Média 
+                geral</h3> <p 
+                id="mediaGeral">--</p>
+            </div> <div class="card"> <h3>Pontos 
+                acumulados</h3> <p 
+                id="pontosAcumulados">-- / 24</p>
+            </div> <div class="card"> <h3>Meta 
+                anual</h3> <p id="metaAnual">24 
+                pontos</p>
+            </div> </section> <!-- GRÁFICO POR 
+        BIMESTRE --> <section 
+        class="grafico-card">
+            <h2>Desempenho por bimestre</h2> 
+            <p>Veja sua evolução ao longo do 
+            ano.</p> <div class="grafico">
+                <canvas 
+                id="graficoBimestres"></canvas>
+            </div> </section> <!-- GRÁFICO POR 
+        DISCIPLINA --> <section 
+        class="grafico-card">
+            <h2>Desempenho por disciplina</h2> 
+            <p>Compare suas médias em cada 
+            matéria.</p> <div class="grafico">
+                <canvas 
+                id="graficoDisciplinas"></canvas>
+            </div> </section> <!-- PROGRESSO DA 
+        META ANUAL --> <section 
+        class="meta-card">
+            <h2>Progresso da meta anual</h2> <div 
+            class="barra-fundo">
+                <div id="barraProgresso" 
+                class="barra-progresso"></div>
+            </div> <p id="textoProgresso"> 
+                Carregando progresso...
+            </p> </section> <!-- MENSAGEM 
+        INFORMATIVA --> <section 
+        class="mensagem-card">
+            <h2>Resumo do seu desempenho</h2> <p 
+            id="mensagemDesempenho">
+                Suas informações aparecerão aqui. 
+            </p>
+        </section> </main> <script src="{{ 
+    url_for('static', 
+    filename='js/desempenho.js') }}" 
+    defer></script>
+</body> </html>
