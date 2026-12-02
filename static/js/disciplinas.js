@@ -10,7 +10,7 @@ let botaoFechar = document.getElementById("fecharModal");
 
 let formularioDisciplina = document.querySelector("#modalDisciplina form");
 
-let campoNomeDisciplina = document.getElementById("nome");
+let campoNomeDisciplina = document.getElementById("materia");
 
 
 // FUNÇÃO PARA ABRIR O MODAL
@@ -85,9 +85,11 @@ if (campoNomeDisciplina) {
 
 function prepararCadastroDisciplina(event) {
 
-    event.preventDefault();
+    // Validar o nome da disciplina
 
     if (!validarNomeDisciplina()) {
+
+        event.preventDefault();
 
         campoNomeDisciplina.reportValidity();
 
@@ -96,15 +98,25 @@ function prepararCadastroDisciplina(event) {
         return;
     }
 
-    let nome = campoNomeDisciplina.value.trim();
+    // Remover espaços desnecessários
+
+    campoNomeDisciplina.value =
+        campoNomeDisciplina.value.trim();
+
+    // Preparar os dados da disciplina
 
     let dadosDisciplina = {
-        nome: nome
+        materia: campoNomeDisciplina.value
     };
 
-    console.log("Dados preparados:", dadosDisciplina);
+    console.log("Disciplina preparada:", dadosDisciplina);
 
-    console.log("JSON:", JSON.stringify(dadosDisciplina));
+    console.log(
+        "Dados do formulário:",
+        JSON.stringify(dadosDisciplina)
+    );
+
+    // O formulário será enviado normalmente ao Flask.
 }
 
 
