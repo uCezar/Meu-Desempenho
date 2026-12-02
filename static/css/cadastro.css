@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #0d0d12;
+    background-color: #ffffff;
     color: #ffffff;
     min-height: 100vh;
 
@@ -19,7 +19,7 @@ body {
 }
 
 h1 {
-    color: #ffffff;
+    color: #999292;
     font-size: 30px;
     margin-bottom: 8px;
     text-align: center;
@@ -45,7 +45,7 @@ form {
 }
 
 label {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgb(153, 146, 146);
     font-size: 14px;
     font-weight: bold;
 }
@@ -58,7 +58,7 @@ input {
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 12px;
     background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    color: #000000;
 
     font-family: inherit;
     font-size: 14px;
@@ -68,7 +68,7 @@ input {
 }
 
 input::placeholder {
-    color: rgba(255, 255, 255, 0.55);
+    color: #999292;
 }
 
 input:focus {

@@ -6,13 +6,13 @@
 }
 
 body {
-    color: #ffffff;
+    color: #999292;
 }
 
 .containerPai {
     width: 100%;
     height: 100vh;
-    background-color: #0d0d12;
+    background-color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -73,7 +73,7 @@ h2 {
 p {
     font-size: 14px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(250, 247, 247, 0.85);
     margin-bottom: 28px;
     max-width: 300px;
 }
@@ -92,19 +92,19 @@ input {
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    color: #1a1515;
     font-size: 14px;
     outline: none;
     transition: 0.3s;
 }
 
 input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(0, 0, 0, 0.6);
 }
 
 input:focus {
     border-color: #4568dc;
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(0, 0, 0, 0.15);
 }
 
 form button {
