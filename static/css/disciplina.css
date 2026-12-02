@@ -1,7 +1,4 @@
-/* ==============================
-   CONFIGURAÇÕES GERAIS
-============================== */
-
+/* ============================== CONFIGURAÇÕES GERAIS ============================== */
 * {
     margin: 0;
     padding: 0;
@@ -19,31 +16,21 @@ a {
     text-decoration: none;
 }
 
-button,
-input,
-select {
+button, input, select {
     font: inherit;
 }
 
-
-/* ==============================
-   MENU LATERAL
-============================== */
-
+/* ============================== MENU LATERAL ============================== */
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 240px;
     height: 100vh;
-
     background: #263653;
     padding: 30px 20px;
-
     display: flex;
     flex-direction: column;
-
     z-index: 100;
 }
 
@@ -66,15 +53,11 @@ select {
 .sidebar .logout {
     display: block;
     padding: 13px 15px;
-
     color: #dce4f5;
     text-decoration: none;
-
     font-size: 16px;
     font-weight: normal;
-  
     border-radius: 9px;
-
     transition: 0.2s ease;
 }
 
@@ -90,45 +73,33 @@ select {
 }
 
 .sidebar .logout {
-    margin-top: auto;
-    background: #a83e4b;
-}
-
-.sidebar .logout:hover {
     background: #a83e4b;
     color: #ffffff;
 }
 
+.sidebar .logout:hover {
+    background: #8f323e;
+}
 
-/* ==============================
-   CONTEÚDO PRINCIPAL
-============================== */
-
+/* ============================== CONTEÚDO PRINCIPAL ============================== */
 .container {
     width: calc(100% - 240px);
     max-width: 1200px;
-
     margin-left: 240px;
     padding: 40px;
 }
 
-
-/* ==============================
-   CABEÇALHO
-============================== */
-
+/* ============================== CABEÇALHO ============================== */
 .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
     margin-bottom: 35px;
 }
 
 .eyebrow {
     margin-bottom: 10px;
-
     color: #4568dc;
     font-size: 12px;
     font-weight: bold;
@@ -147,48 +118,37 @@ select {
 
 .btn-voltar {
     padding: 12px 18px;
-
     background: #ffffff;
     color: #4568dc;
-
     border: 1px solid #dce2eb;
     border-radius: 8px;
-
     font-weight: bold;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
 .btn-voltar:hover {
     background: #edf3fc;
 }
 
-
-/* ==============================
-   RESUMO
-============================== */
-
+/* ============================== RESUMO ============================== */
 .resumo {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-
     margin-bottom: 40px;
 }
 
 .card-resumo {
     padding: 25px;
-
     background: #ffffff;
-
     border: 1px solid #e6eaf0;
     border-radius: 12px;
-
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
 
 .card-resumo h3 {
     margin-bottom: 15px;
-
     color: #778397;
     font-size: 14px;
     font-weight: normal;
@@ -216,21 +176,23 @@ select {
     font-size: 19px !important;
 }
 
-
-/* ==============================
-   SEÇÃO DE AVALIAÇÕES
-============================== */
-
+/* ============================== SEÇÃO DE BIMESTRES ============================== */
 .bimestres-section {
     margin-bottom: 40px;
 }
 
 .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
     margin-bottom: 22px;
 }
 
 .section-header h2 {
-    margin-bottom: 7px;
+    width: 100%;
+    margin-bottom: 2px;
     font-size: 22px;
 }
 
@@ -239,20 +201,28 @@ select {
     font-size: 14px;
 }
 
+.btn-detalhes {
+    display: inline-block;
+    padding: 11px 16px;
+    background: #4568dc;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
 
-/* ==============================
-   CARDS DOS BIMESTRES
-============================== */
+.btn-detalhes:hover {
+    background: #3452b5;
+}
 
+/* ============================== CARDS DOS BIMESTRES ============================== */
 .card-bimestre {
     margin-bottom: 22px;
     padding: 24px;
-
     background: #ffffff;
-
     border: 1px solid #e6eaf0;
     border-radius: 12px;
-
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
 
@@ -261,8 +231,9 @@ select {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0f4;
 }
 
 .bimestre-header h3 {
@@ -270,89 +241,57 @@ select {
     font-size: 18px;
 }
 
-.media-bimestre {
-    padding: 10px 15px;
-
-    background: #edf3fc;
-    color: #4568dc;
-
+/* ============================== CARDS DE AVALIAÇÃO ============================== */
+.card-avaliacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background: #f8f9fb;
+    border: 1px solid #edf0f4;
     border-radius: 8px;
-    font-size: 14px;
 }
 
-.media-bimestre strong {
-    margin-left: 5px;
-    font-size: 16px;
+.card-avaliacao:last-child {
+    margin-bottom: 0;
 }
 
-
-/* ==============================
-   TABELA DE AVALIAÇÕES
-============================== */
-
-.tabela-container {
-    width: 100%;
-    overflow-x: auto;
+.card-avaliacao h4 {
+    flex: 2;
+    min-width: 180px;
+    color: #263653;
+    font-size: 15px;
 }
 
-table {
-    width: 100%;
-    min-width: 560px;
-
-    border-collapse: collapse;
-}
-
-thead {
-    background: #f5f7fa;
-}
-
-th {
-    padding: 14px;
-
-    color: #778397;
-    font-size: 12px;
-    font-weight: bold;
-    text-align: left;
-}
-
-td {
-    padding: 16px 14px;
-
+.card-avaliacao p {
+    flex: 1;
+    min-width: 110px;
     color: #465266;
     font-size: 14px;
-
-    border-bottom: 1px solid #edf0f4;
 }
 
-td strong {
-    color: #263653;
-}
-
-
-/* ==============================
-   AÇÕES DA TABELA
-============================== */
-
-.acoes {
+/* ============================== AÇÕES DA AVALIAÇÃO ============================== */
+.acoes-avaliacao {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.acoes form {
+.acoes-avaliacao form {
     margin: 0;
 }
 
 .btn-editar,
 .btn-excluir {
-    padding: 8px 11px;
-
+    display: inline-block;
+    padding: 8px 12px;
     border: none;
     border-radius: 6px;
-
     font-size: 12px;
     font-weight: bold;
-
     cursor: pointer;
     transition: 0.2s;
 }
@@ -375,125 +314,18 @@ td strong {
     background: #ffdddd;
 }
 
-
-/* ==============================
-   BIMESTRE SEM AVALIAÇÕES
-============================== */
-
+/* ============================== BIMESTRE SEM AVALIAÇÕES ============================== */
 .avaliacoes-vazias {
     padding: 22px;
-
     background: #f8f9fb;
-
     border-radius: 8px;
-
     color: #778397;
     font-size: 14px;
     text-align: center;
 }
 
-
-/* ==============================
-   ADICIONAR AVALIAÇÃO
-============================== */
-
-.adicionar-section {
-    margin-bottom: 40px;
-}
-
-.adicionar-card {
-    padding: 28px;
-
-    background: #ffffff;
-
-    border: 1px solid #e6eaf0;
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-}
-
-.adicionar-card h2 {
-    margin-bottom: 8px;
-    font-size: 21px;
-}
-
-.adicionar-card > p {
-    margin-bottom: 25px;
-
-    color: #778397;
-    font-size: 14px;
-}
-
-
-/* ==============================
-   FORMULÁRIO
-============================== */
-
-.form-avaliacao {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.campo label {
-    color: #465266;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.campo input,
-.campo select {
-    width: 100%;
-    padding: 13px;
-
-    background: #ffffff;
-    color: #263653;
-
-    border: 1px solid #dce2eb;
-    border-radius: 7px;
-
-    outline: none;
-}
-
-.campo input:focus,
-.campo select:focus {
-    border-color: #4568dc;
-    box-shadow: 0 0 0 3px rgba(69, 104, 220, 0.10);
-}
-
-.btn-adicionar {
-    grid-column: 1 / -1;
-
-    padding: 14px;
-
-    background: #4568dc;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 8px;
-
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-adicionar:hover {
-    background: #3452b5;
-}
-
-
-/* ==============================
-   RESPONSIVIDADE - TELAS MÉDIAS
-============================== */
-
+/* ============================== RESPONSIVIDADE - TELAS MÉDIAS ============================== */
 @media (max-width: 1000px) {
-
     .container {
         padding: 25px;
     }
@@ -503,29 +335,19 @@ td strong {
     }
 }
 
-
-/* ==============================
-   RESPONSIVIDADE - TABLETS
-============================== */
-
+/* ============================== RESPONSIVIDADE - TABLETS ============================== */
 @media (max-width: 850px) {
-
     body {
         display: flex;
         flex-direction: column;
     }
 
-    /* MENU LATERAL */
-
     .sidebar {
         position: relative;
         top: auto;
         left: auto;
-
         width: 100%;
         height: auto;
-        min-height: auto;
-
         padding: 20px;
         gap: 20px;
     }
@@ -534,26 +356,16 @@ td strong {
         margin-bottom: 0;
     }
 
-    .logo h2 {
-        margin-bottom: 0;
-    }
-
     .sidebar nav {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 8px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        font-size: 16px;
+        height: auto;
     }
 
     .sidebar .logout {
-        margin-top: 10px;
+        margin-top: 0;
     }
-
-    /* CONTEÚDO */
 
     .container {
         width: 100%;
@@ -568,22 +380,11 @@ td strong {
     }
 }
 
-
-/* ==============================
-   RESPONSIVIDADE - CELULARES
-============================== */
-
+/* ============================== RESPONSIVIDADE - CELULARES ============================== */
 @media (max-width: 600px) {
-
-    /* MENU LATERAL */
-
     .sidebar {
         padding: 15px;
         gap: 15px;
-    }
-
-    .logo {
-        margin-bottom: 0;
     }
 
     .sidebar nav {
@@ -593,276 +394,46 @@ td strong {
     .sidebar nav a,
     .sidebar .logout {
         padding: 10px;
-        font-size: 16px;
+        font-size: 14px;
     }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
 
     .container {
-        width: 100%;
-        margin-left: 0;
         padding: 20px 15px;
-    }
-
-    /* RESUMO */
-
-    .resumo {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .resumo .card {
-        padding: 20px;
-    }
-
-    /* TÍTULOS */
-
-    .boas-vindas h1 {
-        font-size: 24px;
-    }
-
-    .cabecalho h1 {
-        font-size: 23px;
     }
 
     .page-header h1 {
         font-size: 25px;
     }
 
-    .section-header h2,
-    .progresso h2,
-    .bimestres h2 {
-        font-size: 19px;
-    }
-
-    /* LISTAS */
-
-    .lista-disciplinas,
-    .lista-bimestres {
-        grid-template-columns: 1fr;
-    }
-
-    /* GRÁFICOS */
-
-    .grafico-card,
-    .meta-card,
-    .mensagem-card {
-        padding: 20px;
-    }
-
-    .grafico {
-        height: 260px;
-    }
-
-.btn-excluir {
-    background: #a83232;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-  
-/* ==============================
-         RESPONSIVIDADE
-============================== */
-
-@media (max-width: 1000px) {
-
-    .container {
-        padding: 25px;
-    }
-
-    .resumo {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-
-@media (max-width: 850px) {
-
-    body {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* MENU LATERAL */
-
-    .sidebar {
-        position: relative;
-        top: auto;
-        left: auto;
-
-        width: 100%;
-        height: auto;
-        min-height: auto;
-
-        padding: 20px;
-        gap: 20px;
-    }
-
-    .logo {
-        margin-bottom: 0;
-    }
-
-    .logo h2 {
-        margin-bottom: 0;
-    }
-
-    .sidebar nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        font-size: 16px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
-
-    .container {
-        width: 100%;
-        max-width: none;
-        margin-left: 0;
-        padding: 25px 20px;
-    }
-
-    .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-
-@media (max-width: 600px) {
-
-    /* MENU LATERAL */
-
-    .sidebar {
-        padding: 15px;
-        gap: 15px;
-    }
-
-    .logo {
-        margin-bottom: 0;
-    }
-
-    .sidebar nav {
-        gap: 5px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        padding: 10px;
-        font-size: 16px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
-
-    .container {
-        width: 100%;
-        margin-left: 0;
-        padding: 20px 15px;
-    }
-
-    /* RESUMO */
-
     .resumo {
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .resumo .card {
+    .card-resumo {
         padding: 20px;
     }
 
-    /* TÍTULOS */
-
-    .boas-vindas h1 {
-        font-size: 24px;
-    }
-
-    .cabecalho h1 {
-        font-size: 23px;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .section-header h2,
-    .progresso h2,
-    .bimestres h2 {
+    .section-header h2 {
         font-size: 19px;
     }
 
-    /* LISTAS */
-
-    .lista-disciplinas,
-    .lista-bimestres {
-        grid-template-columns: 1fr;
+    .btn-detalhes {
+        width: 100%;
+        text-align: center;
     }
 
-    /* GRÁFICOS */
-
-    .grafico-card,
-    .meta-card,
-    .mensagem-card {
-        padding: 20px;
-    }
-
-    .grafico {
-        height: 260px;
-    }
-
-    /* CARDS E FORMULÁRIOS */
-
-    .card-bimestre,
-    .adicionar-card {
+    .card-bimestre {
         padding: 18px;
     }
 
-    .form-avaliacao {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-adicionar {
-        grid-column: auto;
-    }
-}
-
-
-@media (max-width: 450px) {
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .lista-disciplinas {
-        grid-template-columns: 1fr;
-    }
-
-    .modal-botoes {
+    .card-avaliacao {
         flex-direction: column;
-    }
-
-    .bimestre-header {
         align-items: flex-start;
-        flex-direction: column;
     }
-}
+
+    .acoes-avaliacao {
+        width: 100%;
+        margin-top: 5px;
+    }
 }

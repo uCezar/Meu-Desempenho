@@ -30,7 +30,7 @@ function atualizarResumo(dados) {
         formatarNumero(dados.pontos_acumulados) + " / 24";
 
     document.getElementById("metaAnual").textContent =
-        "24 pontos por disciplina";
+        "24 pontos";
 
     const barra = document.getElementById("barraProgresso");
     const texto = document.getElementById("textoProgresso");

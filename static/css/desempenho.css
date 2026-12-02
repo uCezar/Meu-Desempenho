@@ -35,18 +35,16 @@ body {
 
     display: flex;
     flex-direction: column;
-
-}
-
-.logo h2 {
-    margin-bottom: 45px;
-    color: #ffffff;
-    font-size: 21px;
 }
 
 .sidebar h2 {
     font-size: 21px;
     font-weight: 700;
+}
+
+.logo h2 {
+    margin-bottom: 45px;
+    color: #ffffff;
 }
 
 .sidebar nav {
@@ -57,17 +55,14 @@ body {
 
 .sidebar nav a {
     display: block;
-
     padding: 13px 15px;
 
     color: #dce4f5;
     text-decoration: none;
-
     font-size: 16px;
     font-weight: normal;
-  
-    border-radius: 9px;
 
+    border-radius: 9px;
     transition: 0.2s ease;
 }
 
@@ -82,11 +77,11 @@ body {
     color: #ffffff;
 }
 
+.sidebar nav a.logout,
 .sidebar .logout {
     background: #a83e4b;
     margin-top: auto;
 }
-
 
 
 /* ==============================
@@ -138,20 +133,16 @@ body {
 
 .card {
     background: #ffffff;
-
     padding: 25px;
     border-radius: 14px;
-
-    box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
-
     border: 1px solid #e8ecf3;
+    box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
 }
 
 .card h3 {
     color: #778397;
     font-size: 14px;
     font-weight: 600;
-
     margin-bottom: 15px;
 }
 
@@ -163,24 +154,21 @@ body {
 
 
 /* ==============================
-   CARTÕES DOS GRÁFICOS
+   CARTÕES DE GRÁFICOS E META
 ============================== */
 
-.grafico-card {
+.grafico-card,
+.meta-card {
     background: #ffffff;
-
     padding: 28px;
     border-radius: 14px;
-
-    box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
-
     border: 1px solid #e8ecf3;
+    box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
 }
 
 .grafico-card h2 {
     font-size: 19px;
     color: #263653;
-
     margin-bottom: 8px;
 }
 
@@ -191,31 +179,13 @@ body {
 
 .grafico {
     position: relative;
-
     width: 100%;
     height: 320px;
-
     margin-top: 25px;
 }
 
 .grafico canvas {
     max-width: 100%;
-}
-
-
-/* ==============================
-   META ANUAL
-============================== */
-
-.meta-card {
-    background: #ffffff;
-
-    padding: 28px;
-    border-radius: 14px;
-
-    box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
-
-    border: 1px solid #e8ecf3;
 }
 
 .meta-card h2 {
@@ -229,27 +199,22 @@ body {
 .barra-fundo {
     width: 100%;
     height: 14px;
-
     background: #e8ecf3;
     border-radius: 20px;
-
     overflow: hidden;
 }
 
 .barra-progresso {
     width: 0%;
     height: 100%;
-
     background: #4568dc;
     border-radius: 20px;
-
     transition: width 0.5s ease;
 }
 
 .meta-card p {
     color: #778397;
     font-size: 14px;
-
     margin-top: 15px;
 }
 
@@ -260,12 +225,9 @@ body {
 
 .mensagem-card {
     background: #ffffff;
-
     padding: 28px;
     border-radius: 14px;
-
     border-left: 5px solid #4568dc;
-
     box-shadow: 0 3px 12px rgba(38, 54, 83, 0.06);
 }
 
@@ -281,13 +243,11 @@ body {
 }
 
 
-
 /* ==============================
    RESPONSIVIDADE - TELAS MÉDIAS
 ============================== */
 
 @media (max-width: 1000px) {
-
     .container {
         padding: 25px;
     }
@@ -303,29 +263,19 @@ body {
 ============================== */
 
 @media (max-width: 850px) {
-
     body {
         display: flex;
         flex-direction: column;
     }
 
-    /* MENU LATERAL */
-
     .sidebar {
         position: relative;
         top: auto;
         left: auto;
-
         width: 100%;
         height: auto;
-        min-height: auto;
-
         padding: 20px;
         gap: 20px;
-    }
-
-    .logo {
-        margin-bottom: 0;
     }
 
     .logo h2 {
@@ -338,16 +288,9 @@ body {
         gap: 8px;
     }
 
-    .sidebar nav a,
-    .sidebar .logout {
-        font-size: 16px;
-    }
-
     .sidebar .logout {
         margin-top: 10px;
     }
-
-    /* CONTEÚDO */
 
     .container {
         width: 100%;
@@ -368,16 +311,9 @@ body {
 ============================== */
 
 @media (max-width: 600px) {
-
-    /* MENU LATERAL */
-
     .sidebar {
         padding: 15px;
         gap: 15px;
-    }
-
-    .logo {
-        margin-bottom: 0;
     }
 
     .sidebar nav {
@@ -387,22 +323,11 @@ body {
     .sidebar nav a,
     .sidebar .logout {
         padding: 10px;
-        font-size: 16px;
     }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
 
     .container {
-        width: 100%;
-        margin-left: 0;
         padding: 20px 15px;
     }
-
-    /* RESUMO */
 
     .resumo {
         grid-template-columns: 1fr;
@@ -412,8 +337,6 @@ body {
     .resumo .card {
         padding: 20px;
     }
-
-    /* TÍTULOS */
 
     .boas-vindas h1 {
         font-size: 24px;
@@ -432,206 +355,4 @@ body {
     .bimestres h2 {
         font-size: 19px;
     }
-
-    /* LISTAS */
-
-    .lista-disciplinas,
-/* ==============================
-         RESPONSIVIDADE
-============================== */
-
-@media (max-width: 1000px) {
-
-    .container {
-        padding: 25px;
-    }
-
-    .resumo {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-
-@media (max-width: 850px) {
-
-    body {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* MENU LATERAL */
-
-    .sidebar {
-        position: relative;
-        top: auto;
-        left: auto;
-
-        width: 100%;
-        height: auto;
-        min-height: auto;
-
-        padding: 20px;
-        gap: 20px;
-    }
-
-    .logo {
-        margin-bottom: 0;
-    }
-
-    .logo h2 {
-        margin-bottom: 0;
-    }
-
-    .sidebar nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        font-size: 16px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
-
-    .container {
-        width: 100%;
-        max-width: none;
-        margin-left: 0;
-        padding: 25px 20px;
-    }
-
-    .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-
-@media (max-width: 600px) {
-
-    /* MENU LATERAL */
-
-    .sidebar {
-        padding: 15px;
-        gap: 15px;
-    }
-
-    .logo {
-        margin-bottom: 0;
-    }
-
-    .sidebar nav {
-        gap: 5px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        padding: 10px;
-        font-size: 16px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
-
-    .container {
-        width: 100%;
-        margin-left: 0;
-        padding: 20px 15px;
-    }
-
-    /* RESUMO */
-
-    .resumo {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .resumo .card {
-        padding: 20px;
-    }
-
-    /* TÍTULOS */
-
-    .boas-vindas h1 {
-        font-size: 24px;
-    }
-
-    .cabecalho h1 {
-        font-size: 23px;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .section-header h2,
-    .progresso h2,
-    .bimestres h2 {
-        font-size: 19px;
-    }
-
-    /* LISTAS */
-
-    .lista-disciplinas,
-    .lista-bimestres {
-        grid-template-columns: 1fr;
-    }
-
-    /* GRÁFICOS */
-
-    .grafico-card,
-    .meta-card,
-    .mensagem-card {
-        padding: 20px;
-    }
-
-    .grafico {
-        height: 260px;
-    }
-
-    /* CARDS E FORMULÁRIOS */
-
-    .card-bimestre,
-    .adicionar-card {
-        padding: 18px;
-    }
-
-    .form-avaliacao {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-adicionar {
-        grid-column: auto;
-    }
-}
-
-
-@media (max-width: 450px) {
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .lista-disciplinas {
-        grid-template-columns: 1fr;
-    }
-
-    .modal-botoes {
-        flex-direction: column;
-    }
-
-    .bimestre-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
 }
