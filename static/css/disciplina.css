@@ -657,6 +657,16 @@ td strong {
     .grafico {
         height: 260px;
     }
+
+.btn-excluir {
+    background: #a83232;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+  
 /* ==============================
          RESPONSIVIDADE
 ============================== */

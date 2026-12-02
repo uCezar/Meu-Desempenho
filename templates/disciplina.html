@@ -18,31 +18,27 @@
         </div>
 
         <nav>
-            <a href="{{ url_for('dashboard.inicio') }}"
-               class="active">
+            <a href="{{ url_for('dashboard.inicio') }}" class="active">
                 Início
             </a>
 
-            <a href="{{ url_for('disciplinas.listar') }}"
-              class="MP">
-              Disciplinas
-            </a>
-          
-            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
-              class="active">
-              Desempenho
+            <a href="{{ url_for('disciplinas.listar') }}" class="MP">
+                Disciplinas
             </a>
 
-            <a href="{{ url_for('auth.sair') }}"
-              class="logout">
-              Sair da conta
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" class="active">
+                Desempenho
+            </a>
+
+            <a href="{{ url_for('auth.sair') }}" class="logout">
+                Sair da conta
             </a>
         </nav>
 
     </aside>
 
-
     <main class="container">
+
         <header class="page-header">
             <div>
                 <p class="eyebrow">MINHAS DISCIPLINAS</p>
@@ -59,24 +55,21 @@
                 Voltar às disciplinas
             </a>
         </header>
-      
+
         <section class="resumo">
 
             <div class="card-resumo">
                 <h3>Média atual</h3>
-
-                <p>{{ disciplina.media }}</p>
+                <p>{{ disciplina.media | default('—', true) }}</p>
             </div>
 
             <div class="card-resumo">
                 <h3>Meta anual</h3>
-
                 <p>24 pontos</p>
             </div>
 
             <div class="card-resumo">
                 <h3>Situação</h3>
-
                 <p class="situacao-pendente">
                     Em andamento
                 </p>
@@ -84,41 +77,105 @@
 
         </section>
 
-
         <section class="bimestres-section">
+
             <div class="section-header">
                 <h2>Desempenho por bimestre</h2>
 
                 <p>
-                    Visualização demonstrativa das suas avaliações.
+                    Acompanhe suas avaliações e notas.
                 </p>
+
+                <a href="{{ url_for(
+                    'disciplinas.cadastrar_avaliacao',
+                    disciplina_id=disciplina.id_materia
+                ) }}" class="btn-detalhes">
+                    + Adicionar avaliação
+                </a>
             </div>
 
             {% for numero in range(1, 5) %}
 
-                <article class="card-bimestre">
-                    <div class="bimestre-header">
-                        <h3>{{ numero }}º Bimestre</h3>
+            <article class="card-bimestre">
 
-                        <div class="media-bimestre">
-                            Sem notas cadastradas
+                <div class="bimestre-header">
+                    <h3>{{ numero }}º Bimestre</h3>
+                </div>
+
+                {% set avaliacoes_bimestre = avaliacoes
+                    |selectattr('bimestre', 'equalto', numero|string)
+                    |list
+                %}
+
+                {% if avaliacoes_bimestre %}
+
+                    {% for avaliacao in avaliacoes_bimestre %}
+
+                    <div class="card-avaliacao">
+
+                        <h4>{{ avaliacao.descricao }}</h4>
+
+                        <p>
+                            Tipo: {{ avaliacao.prova_atividade }}
+                        </p>
+
+                        <p>
+                            Nota: {{ avaliacao.nota }}
+                        </p>
+
+                        <div class="acoes-avaliacao">
+
+                            <a
+                                href="{{ url_for(
+                                    'disciplinas.editar_avaliacao',
+                                    avaliacao_id=avaliacao.id_avaliacao
+                                ) }}"
+                                class="btn-editar">
+                                Editar
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'disciplinas.excluir_avaliacao',
+                                    avaliacao_id=avaliacao.id_avaliacao
+                                ) }}"
+                                onsubmit="return confirm(
+                                    'Deseja realmente excluir esta avaliação?'
+                                );"
+                            >
+                                <button
+                                    type="submit"
+                                    class="btn-excluir">
+                                    Excluir
+                                </button>
+                            </form>
+
                         </div>
+
                     </div>
+
+                    {% endfor %}
+
+                {% else %}
 
                     <div class="avaliacoes-vazias">
                         <p>
                             Nenhuma avaliação disponível neste bimestre.
                         </p>
                     </div>
-                </article>
+
+                {% endif %}
+
+            </article>
 
             {% endfor %}
 
         </section>
+
     </main>
 
     <script src="{{ url_for('static', filename='js/api.js') }}"></script>
-
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>

@@ -14,7 +14,6 @@
 </head>
 <body>
 
-    <!-- ÁREA DAS NOTIFICAÇÕES -->
     <div id="notificacoes" aria-live="polite"></div>
 
     <!-- MENU LATERAL -->
@@ -26,24 +25,20 @@
 
         <nav>
 
-            <a href="{{ url_for('dashboard.inicio') }}"
-              class="MP">
-              Inicio
-              </a>
-
-            <a href="{{ url_for('disciplinas.listar') }}" 
-              class="active">
-              Disciplinas
+            <a href="{{ url_for('dashboard.inicio') }}" class="MP">
+                Início
             </a>
 
-            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
-              class="active">
-              Desempenho
+            <a href="{{ url_for('disciplinas.listar') }}" class="active">
+                Disciplinas
             </a>
 
-            <a href="{{ url_for('auth.sair') }}"
-              class="logout">
-              Sair da conta
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" class="active">
+                Desempenho
+            </a>
+
+            <a href="{{ url_for('auth.sair') }}" class="logout">
+                Sair da conta
             </a>
 
         </nav>
@@ -53,13 +48,11 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="container">
 
+        <!-- BOAS-VINDAS -->
         <section class="boas-vindas">
 
             <div>
-
-                <p class="eyebrow">
-                    PAINEL DO ALUNO
-                </p>
+                <p class="eyebrow">PAINEL DO ALUNO</p>
 
                 <h1>
                     Olá, {{ current_user.nome.split(' ')[0] }}!
@@ -68,32 +61,42 @@
                 <p class="muted">
                     Acompanhe seu progresso escolar.
                 </p>
-
             </div>
 
         </section>
 
-        <!-- RESUMO -->
+        <!-- RESUMO GERAL -->
         <section class="resumo">
 
             <div class="card">
                 <h3>Média geral</h3>
-                <p>{{ media_geral|default('—') }}</p>
+
+                <p>
+                    {% if media_geral is not none %}
+                        {{ media_geral }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </p>
             </div>
 
             <div class="card">
                 <h3>Disciplinas</h3>
-                <p>{{ total_disciplinas|default(0) }}</p>
+
+                <p>
+                    {{ total_disciplinas }}
+                </p>
             </div>
 
             <div class="card">
-                <h3>Meta anual</h3>
+                <h3>Meta por disciplina</h3>
+
                 <p>24 pontos</p>
             </div>
 
         </section>
 
-        <!-- PROGRESSO -->
+        <!-- PROGRESSO GERAL -->
         <section class="progresso">
 
             <div class="section-header">
@@ -101,10 +104,10 @@
             </div>
 
             <p>
-                Pontuação acumulada:
+                Média de pontos acumulados por disciplina:
 
                 <strong>
-                    {{ pontos_anuais|default(0) }} / 24
+                    {{ pontos_anuais }} / 24
                 </strong>
             </p>
 
@@ -112,10 +115,15 @@
 
                 <div
                     class="progresso-preenchido"
-                    style="width: {{ percentual_meta|default(0) }}%;">
+                    style="width: {{ percentual_meta }}%;">
                 </div>
 
             </div>
+
+            <p class="muted">
+                Este indicador representa uma média entre suas disciplinas.
+                A meta de 24 pontos é verificada individualmente.
+            </p>
 
         </section>
 
@@ -126,7 +134,7 @@
 
                 <h2>Minhas disciplinas</h2>
 
-                <a href="#">
+                <a href="{{ url_for('disciplinas.listar') }}">
                     Ver todas
                 </a>
 
@@ -141,18 +149,22 @@
                         <article class="card-disciplina">
 
                             <h3>
-                                {{ disciplina.nome }}
+                                {{ disciplina.materia }}
                             </h3>
 
                             <p>
-                                Média:
+                                Média atual:
 
                                 <strong>
-                                    {{ disciplina.media|default('—', true) }}
+                                    {{ disciplina.media_calculada
+                                       |default('—', true) }}
                                 </strong>
                             </p>
 
-                            <a href="#">
+                            <a href="{{ url_for(
+                                'disciplinas.detalhes',
+                                disciplina_id=disciplina.id_materia
+                            ) }}">
                                 Ver avaliações
                             </a>
 
@@ -173,7 +185,7 @@
                         a acompanhar seu desempenho.
                     </p>
 
-                    <a href="{{ url_for('disciplinas.listar') }}" class="active">
+                    <a href="{{ url_for('disciplinas.listar') }}">
                         Adicionar disciplina
                     </a>
 
@@ -183,38 +195,115 @@
 
         </section>
 
-        <!-- DESEMPENHO POR BIMESTRE -->
+        <!-- DESEMPENHO INDIVIDUAL -->
         <section class="bimestres">
 
-            <h2>Meu desempenho por bimestre</h2>
+            <div class="section-header">
+                <h2>Desempenho por disciplina</h2>
 
-            <div class="lista-bimestres">
+                <p>
+                    Confira suas médias e o progresso em cada bimestre.
+                </p>
+            </div>
 
-                {% for bimestre in bimestres|default([]) %}
+            {% if resultados %}
 
-                    <article class="card-bimestre">
+                {% for resultado in resultados %}
+
+                    <article class="card-disciplina">
+
                         <h3>
-                            {{ bimestre.nome }}
+                            {{ resultado.disciplina.materia }}
                         </h3>
 
                         <p>
-                            Média:
+                            Pontos acumulados:
+
                             <strong>
-                                {{ bimestre.media }}
+                                {{ resultado.pontos_anuais }} / 24
                             </strong>
                         </p>
+
+                        <div class="barra-progresso">
+
+                            <div
+                                class="progresso-preenchido"
+                                style="width: {{ resultado.percentual_meta }}%;">
+                            </div>
+
+                        </div>
+
+                        <p>
+                            {% if resultado.meta_atingida %}
+                                <strong>Meta anual atingida!</strong>
+                            {% else %}
+                                Meta anual em andamento.
+                            {% endif %}
+                        </p>
+
+                        <div class="lista-bimestres">
+
+                            {% for bimestre in resultado.bimestres %}
+
+                                <div class="card-bimestre">
+
+                                    <h4>
+                                        {{ bimestre.nome }}
+                                    </h4>
+
+                                    <p>
+                                        Média:
+
+                                        <strong>
+                                            {% if bimestre.media is not none %}
+                                                {{ bimestre.media }}
+                                            {% else %}
+                                                Ainda sem notas
+                                            {% endif %}
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        Situação:
+
+                                        {% if bimestre.media is none %}
+                                            Aguardando avaliações
+
+                                        {% elif bimestre.media >= 6 %}
+                                            Meta do bimestre atingida
+
+                                        {% else %}
+                                            Abaixo da meta de 6 pontos
+                                        {% endif %}
+                                    </p>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
                     </article>
-
-                {% else %}
-
-                    <p>
-                        Ainda não existem médias disponíveis.
-                    </p>
 
                 {% endfor %}
 
-            </div>
+            {% else %}
+
+                <div class="estado-vazio">
+
+                    <h3>Sem dados de desempenho</h3>
+
+                    <p>
+                        Cadastre avaliações para visualizar suas médias
+                        e acompanhar seu progresso.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
         </section>
+
     </main>
 
     <!-- MENSAGENS DO FLASK -->
@@ -226,7 +315,7 @@
     <script src="{{ url_for('static', filename='js/notificacoes.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/api.js') }}"></script>
-    
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>

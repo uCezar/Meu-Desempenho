@@ -1,6 +1,6 @@
-/* ==============================
+/* =========================================
    CONFIGURAÇÕES GERAIS
-============================== */
+========================================= */
 
 * {
     margin: 0;
@@ -10,28 +10,28 @@
 }
 
 body {
-    font-size: 16px;
     display: flex;
     min-height: 100vh;
-    background: #f4f6fb;
-    color: #252b3b;
+    background: #f4f7fc;
+    color: #263653;
+    font-size: 16px;
 }
 
-/* ==============================
+/* =========================================
    MENU LATERAL
-============================== */
+========================================= */
 
 .sidebar {
     display: flex;
     flex-direction: column;
-    
+    flex-shrink: 0;
+
     width: 240px;
-    min-height:100vh;
+    min-height: 100vh;
 
     padding: 30px 20px;
 
     background: #263653;
-
     z-index: 100;
 }
 
@@ -47,19 +47,16 @@ body {
     gap: 10px;
 }
 
-.sidebar nav a,
-.logout {
+.sidebar nav a {
+    display: block;
     padding: 13px 15px;
-  
-    color: #cbd3e5;
-    text-decoration: none;
 
-  
+    color: #dce6f7;
+    text-decoration: none;
     font-size: 16px;
     font-weight: normal;
-  
+
     border-radius: 9px;
-  
     transition: 0.2s ease;
 }
 
@@ -75,19 +72,19 @@ body {
 }
 
 .sidebar .logout {
-    background: #a83e4b;
     margin-top: auto;
+    background: #a83e4b;
+    color: #ffcccc;
 }
 
-
-.logout:hover {
+.sidebar .logout:hover {
     background: #a83e4b;
     color: #ffffff;
 }
 
-/* ==============================
+/* =========================================
    CONTEÚDO PRINCIPAL
-============================== */
+========================================= */
 
 .container {
     flex: 1;
@@ -95,9 +92,9 @@ body {
     padding: 45px;
 }
 
-/* ==============================
+/* =========================================
    CABEÇALHO
-============================== */
+========================================= */
 
 .page-header {
     display: flex;
@@ -120,12 +117,18 @@ body {
 .page-header h1 {
     margin-bottom: 10px;
     font-size: 30px;
+    color: #263653;
 }
 
 .subtitle {
-    color: #7b8498;
+    color: #71809b;
     font-size: 14px;
+    line-height: 1.5;
 }
+
+/* =========================================
+   BOTÃO ADICIONAR
+========================================= */
 
 .page-header button,
 .estado-vazio button {
@@ -135,13 +138,13 @@ body {
     color: #ffffff;
 
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
 
     font-size: 14px;
     font-weight: bold;
 
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s ease;
 }
 
 .page-header button:hover,
@@ -150,113 +153,258 @@ body {
     transform: translateY(-2px);
 }
 
-/* ==============================
+/* =========================================
    RESUMO
-============================== */
+========================================= */
 
 .resumo {
-    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 40px;
 }
 
 .card-resumo {
-    max-width: 260px;
-    padding: 25px;
+    width: 100%;
+    min-width: 0;
+    padding: 23px;
 
     background: #ffffff;
 
-    border: 1px solid #e8ebf2;
-    border-radius: 15px;
+    border: 1px solid #e0e8f5;
+    border-radius: 13px;
 
-    box-shadow: 0 5px 18px rgba(30, 45, 80, 0.04);
+    box-shadow: 0 5px 18px rgba(38, 54, 83, 0.04);
 }
 
 .card-resumo h3 {
     margin-bottom: 12px;
 
-    color: #7b8498;
+    color: #71809b;
     font-size: 14px;
     font-weight: normal;
 }
 
 .card-resumo p {
     color: #4568dc;
-    font-size: 30px;
+    font-size: 27px;
     font-weight: bold;
 }
 
-/* ==============================
-   LISTA DE DISCIPLINAS
-============================== */
+/* =========================================
+   SEÇÃO DE DISCIPLINAS
+========================================= */
+
+.disciplinas-section {
+    margin-top: 30px;
+}
 
 .disciplinas-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     font-size: 21px;
+    color: #263653;
 }
+
+/* =========================================
+   LISTA DE DISCIPLINAS
+========================================= */
 
 .lista-disciplinas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    align-items: stretch;
 }
 
+/* =========================================
+   CARTÃO DA DISCIPLINA
+========================================= */
+
 .card-disciplina {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
     padding: 25px;
 
     background: #ffffff;
 
-    border: 1px solid #e8ebf2;
+    border: 1px solid #e0e8f5;
     border-radius: 15px;
 
-    box-shadow: 0 5px 18px rgba(30, 45, 80, 0.04);
+    box-shadow: 0 5px 18px rgba(38, 54, 83, 0.04);
 
-    transition: 0.3s;
+    transition: 0.2s ease;
 }
 
 .card-disciplina:hover {
     transform: translateY(-3px);
-    box-shadow: 0 9px 24px rgba(30, 45, 80, 0.08);
+    box-shadow: 0 9px 24px rgba(38, 54, 83, 0.08);
+}
+
+.disciplina-info {
+    width: 100%;
 }
 
 .disciplina-info h3 {
     margin-bottom: 15px;
-    font-size: 18px;
+    color: #263653;
+    font-size: 21px;
 }
 
 .disciplina-info p {
-    margin-bottom: 22px;
+    margin: 8px 0;
 
-    color: #7b8498;
+    color: #71809b;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .disciplina-info strong {
-    color: #4568dc;
+    color: #3452a0;
 }
 
-.btn-detalhes {
-    display: inline-block;
+/* =========================================
+   BARRA DE PROGRESSO
+========================================= */
 
-    color: #4568dc;
-    font-size: 14px;
+.barra-progresso {
+    width: 100%;
+    height: 9px;
+
+    margin: 13px 0;
+
+    background: #e5ebf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-preenchido {
+    height: 100%;
+
+    background: #4568dc;
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+/* =========================================
+   MÉDIAS POR BIMESTRE
+========================================= */
+
+.medias-bimestres {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+
+    width: 100%;
+}
+
+.media-bimestre {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+    padding: 13px 10px;
+
+    background: #f4f7fc;
+
+    border: 1px solid #e0e8f5;
+    border-radius: 9px;
+}
+
+.media-bimestre span {
+    color: #71809b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.media-bimestre strong {
+    color: #3452a0;
+    font-size: 21px;
+}
+
+.media-bimestre small {
+    color: #71809b;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   AÇÕES DA DISCIPLINA
+========================================= */
+
+.acoes-disciplina {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 5px;
+}
+
+.acoes-disciplina form {
+    margin: 0;
+}
+
+/* Botões */
+
+.btn-detalhes,
+.btn-excluir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
     font-weight: bold;
-
     text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Ver detalhes */
+
+.btn-detalhes {
+    background: #4568dc;
+    color: #ffffff;
+    border: 1px solid #4568dc;
 }
 
 .btn-detalhes:hover {
-    text-decoration: underline;
+    background: #3452b5;
+    border-color: #3452b5;
 }
 
-/* ==============================
+/* Excluir */
+
+.btn-excluir {
+    background: #ffffff;
+    color: #3452a0;
+    border: 1px solid #4568dc;
+}
+
+.btn-excluir:hover {
+    background: #eaf0ff;
+}
+
+/* =========================================
    ESTADO VAZIO
-============================== */
+========================================= */
 
 .estado-vazio {
     padding: 45px 25px;
 
     background: #ffffff;
 
-    border: 1px dashed #cbd3e5;
+    border: 1px dashed #a9bce5;
     border-radius: 15px;
 
     text-align: center;
@@ -264,34 +412,37 @@ body {
 
 .estado-vazio h3 {
     margin-bottom: 12px;
+    color: #263653;
     font-size: 19px;
 }
 
 .estado-vazio p {
     margin-bottom: 22px;
 
-    color: #7b8498;
+    color: #71809b;
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* ==============================
+/* =========================================
    MODAL
-============================== */
+========================================= */
 
 dialog {
     width: min(450px, calc(100% - 30px));
     margin: auto;
     padding: 0;
 
-    border: none;
+    background: #ffffff;
+
+    border: 1px solid #e0e8f5;
     border-radius: 18px;
 
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 15px 50px rgba(38, 54, 83, 0.2);
 }
 
 dialog::backdrop {
-    background: rgba(20, 30, 50, 0.55);
+    background: rgba(25, 42, 75, 0.55);
 }
 
 .modal-content {
@@ -300,19 +451,22 @@ dialog::backdrop {
 
 .modal-content h2 {
     margin-bottom: 12px;
+    color: #263653;
 }
 
 .modal-content p {
     margin-bottom: 25px;
 
-    color: #7b8498;
+    color: #71809b;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .modal-content label {
     display: block;
     margin-bottom: 9px;
 
+    color: #263653;
     font-size: 14px;
     font-weight: bold;
 }
@@ -321,7 +475,9 @@ dialog::backdrop {
     width: 100%;
     padding: 13px;
 
-    border: 1px solid #dce1ec;
+    background: #ffffff;
+
+    border: 1px solid #d5dfef;
     border-radius: 9px;
 
     outline: none;
@@ -330,6 +486,7 @@ dialog::backdrop {
 
 .modal-content input:focus {
     border-color: #4568dc;
+    box-shadow: 0 0 0 3px rgba(69, 104, 220, 0.12);
 }
 
 .modal-botoes {
@@ -348,6 +505,7 @@ dialog::backdrop {
 
     cursor: pointer;
     font-weight: bold;
+    transition: 0.2s ease;
 }
 
 .modal-botoes button[type="submit"] {
@@ -355,52 +513,54 @@ dialog::backdrop {
     color: #ffffff;
 }
 
-.modal-botoes button[type="button"] {
-    background: #edf0f6;
-    color: #424b60;
+.modal-botoes button[type="submit"]:hover {
+    background: #3452b5;
 }
 
+.modal-botoes button[type="button"] {
+    background: #eaf0fa;
+    color: #3452a0;
+}
 
-/* ==============================
-         RESPONSIVIDADE
-============================== */
+.modal-botoes button[type="button"]:hover {
+    background: #dce6f7;
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
 
 @media (max-width: 1000px) {
 
     .container {
-        padding: 25px;
+        padding: 30px;
     }
 
-    .resumo {
-        grid-template-columns: repeat(2, 1fr);
+    .lista-disciplinas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .medias-bimestres {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
+/* =========================================
+   RESPONSIVIDADE - TELAS MENORES
+========================================= */
 
 @media (max-width: 850px) {
 
     body {
-        display: flex;
         flex-direction: column;
     }
 
-    /* MENU LATERAL */
-
     .sidebar {
-        position: relative;
-        top: auto;
-        left: auto;
-
         width: 100%;
-        height: auto;
         min-height: auto;
-
         padding: 20px;
         gap: 20px;
-    }
-
-    .logo {
-        margin-bottom: 0;
     }
 
     .logo h2 {
@@ -413,21 +573,12 @@ dialog::backdrop {
         gap: 8px;
     }
 
-    .sidebar nav a,
     .sidebar .logout {
-        font-size: 16px;
+        margin-top: 0;
     }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
 
     .container {
         width: 100%;
-        max-width: none;
-        margin-left: 0;
         padding: 25px 20px;
     }
 
@@ -435,149 +586,85 @@ dialog::backdrop {
         align-items: flex-start;
         flex-direction: column;
     }
+
 }
 
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
 
 @media (max-width: 600px) {
 
-    /* MENU LATERAL */
-
-    .sidebar {
-        padding: 15px;
-        gap: 15px;
-    }
-
-    .logo {
-        margin-bottom: 0;
-    }
-
-    .sidebar nav {
-        gap: 5px;
-    }
-
-    .sidebar nav a,
-    .sidebar .logout {
-        padding: 10px;
-        font-size: 16px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    /* CONTEÚDO */
-
     .container {
-        width: 100%;
-        margin-left: 0;
         padding: 20px 15px;
     }
 
-    /* RESUMO */
+    .sidebar {
+        padding: 15px;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
 
     .resumo {
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .resumo .card {
-        padding: 20px;
-    }
-
-    /* TÍTULOS */
-
-    .boas-vindas h1 {
-        font-size: 24px;
-    }
-
-    .cabecalho h1 {
-        font-size: 23px;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .section-header h2,
-    .progresso h2,
-    .bimestres h2 {
-        font-size: 19px;
-    }
-
-    /* LISTAS */
-
-    .lista-disciplinas,
-    .lista-bimestres {
-        grid-template-columns: 1fr;
-    }
-
-    /* GRÁFICOS */
-
-    .grafico-card,
-    .meta-card,
-    .mensagem-card {
-        padding: 20px;
-    }
-
-    .grafico {
-        height: 260px;
-    }
-
-    /* CARDS E FORMULÁRIOS */
-
-    .card-bimestre,
-    .adicionar-card {
-        padding: 18px;
-    }
-
-    .form-avaliacao {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-adicionar {
-        grid-column: auto;
-    }
-}
-
-/* AÇÕES DA DISCIPLINA */
-.acoes-disciplina {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* BOTÃO EXCLUIR */
-.btn-excluir {
-    background: #dc3545;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.btn-excluir:hover {
-    background: #b02a37;
-}
-
-
-@media (max-width: 450px) {
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
     .lista-disciplinas {
         grid-template-columns: 1fr;
+    }
+
+    .medias-bimestres {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acoes-disciplina {
+        width: 100%;
+    }
+
+    .acoes-disciplina a,
+    .acoes-disciplina form {
+        flex: 1;
+    }
+
+    .acoes-disciplina button {
+        width: 100%;
+    }
+
+    .btn-detalhes,
+    .btn-excluir {
+        width: 100%;
     }
 
     .modal-botoes {
         flex-direction: column;
     }
 
-    .bimestre-header {
-        align-items: flex-start;
-        flex-direction: column;
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .page-header h1 {
+        font-size: 23px;
     }
+
+    .card-disciplina {
+        padding: 18px;
+    }
+
+    .media-bimestre {
+        padding: 10px 8px;
+    }
+
 }

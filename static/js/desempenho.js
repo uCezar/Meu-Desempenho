@@ -1,30 +1,17 @@
-// OBTER DADOS DO FLASK
-
 function obterDadosDesempenho() {
+    const elemento = document.getElementById("dados-desempenho");
 
-    let elementoDados = document.getElementById("dados-desempenho");
-
-    if (!elementoDados) {
-        console.error("Elemento de dados não encontrado!");
-        return null;
-    }
+    if (!elemento) return null;
 
     try {
-        let dados = JSON.parse(elementoDados.textContent);
-
-        return dados;
-
+        return JSON.parse(elemento.textContent);
     } catch (erro) {
         console.error("Erro ao converter os dados:", erro);
         return null;
     }
 }
 
-
-// FORMATAR NÚMEROS PARA EXIBIÇÃO
-
 function formatarNumero(valor) {
-
     if (typeof valor !== "number" || !Number.isFinite(valor)) {
         return "--";
     }
@@ -35,194 +22,56 @@ function formatarNumero(valor) {
     });
 }
 
-
-// ATUALIZAR INFORMAÇÕES DO PAINEL
-
 function atualizarResumo(dados) {
+    document.getElementById("mediaGeral").textContent =
+        formatarNumero(dados.media_geral);
 
-    // Selecionar elementos HTML
+    document.getElementById("pontosAcumulados").textContent =
+        formatarNumero(dados.pontos_acumulados) + " / 24";
 
-    let mediaGeral = document.getElementById("mediaGeral");
-    let pontosAcumulados = document.getElementById("pontosAcumulados");
-    let metaAnual = document.getElementById("metaAnual");
-    let barraProgresso = document.getElementById("barraProgresso");
-    let textoProgresso = document.getElementById("textoProgresso");
+    document.getElementById("metaAnual").textContent =
+        "24 pontos por disciplina";
 
+    const barra = document.getElementById("barraProgresso");
+    const texto = document.getElementById("textoProgresso");
 
-    // Atualizar média geral
+    const percentual = dados.pontos_acumulados / 24 * 100;
 
-    if (mediaGeral) {
-        mediaGeral.textContent = formatarNumero(dados.media_geral);
-    }
+    barra.style.width = Math.min(percentual, 100) + "%";
 
-
-    // Atualizar pontos acumulados
-
-    const meta = 24;
-
-    if (pontosAcumulados) {
-
-        if (
-            typeof dados.pontos_acumulados === "number" &&
-            Number.isFinite(dados.pontos_acumulados)
-        ) {
-            pontosAcumulados.textContent =
-                formatarNumero(dados.pontos_acumulados) + " / " + meta;
-
-        } else {
-            pontosAcumulados.textContent = "-- / " + meta;
-        }
-    }
-
-
-    // Atualizar meta anual
-
-    if (metaAnual) {
-        metaAnual.textContent = meta + " pontos";
-    }
-
-
-    // Calcular porcentagem de progresso
-
-    let pontos = dados.pontos_acumulados;
-
-    if (typeof pontos !== "number" || !Number.isFinite(pontos)) {
-        pontos = 0;
-    }
-
-    let percentual = (pontos / meta) * 100;
-
-    // Limitar a barra entre 0% e 100%
-
-    let progressoVisual = Math.min(Math.max(percentual, 0), 100);
-
-
-    // Atualizar barra de progresso
-
-    if (barraProgresso) {
-        barraProgresso.style.width = progressoVisual + "%";
-    }
-
-
-    // Atualizar texto de progresso
-
-    if (textoProgresso) {
-        textoProgresso.textContent =
-            "Você acumulou " +
-            formatarNumero(pontos) +
-            " de " +
-            meta +
-            " pontos (" +
-            formatarNumero(progressoVisual) +
-            "% da meta).";
-    }
+    texto.textContent =
+        "Média de pontos acumulados por disciplina: " +
+        formatarNumero(dados.pontos_acumulados) +
+        " de 24 (" + formatarNumero(Math.min(percentual, 100)) + "%).";
 }
 
-
 function criarGraficoBimestres(dados) {
+    const canvas = document.getElementById("graficoBimestres");
 
-    // Selecionar o canvas do gráfico
+    if (!canvas || typeof Chart === "undefined") return;
 
-    let canvas = document.getElementById("graficoBimestres");
-
-    if (!canvas) {
-        console.error("Canvas dos bimestres não encontrado!");
-        return;
-    }
-
-    // Verificar se Chart.js está disponível
-
-    if (typeof Chart === "undefined") {
-        console.error("Chart.js não foi carregado!");
-        return;
-    }
-
-    // Verificar os dados recebidos
-
-    if (!Array.isArray(dados.bimestres)) {
-        console.error("Dados dos bimestres inválidos!");
-        return;
-    }
-
-    // Separar os nomes e as médias
-
-    let nomes = dados.bimestres.map(bimestre => bimestre.nome);
-
-    let medias = dados.bimestres.map(bimestre => {
-
-        // Bimestre sem nota será considerado zero
-
-        if (bimestre.media === null) {
-            return 0;
-        }
-
-        return bimestre.media;
-    });
-
-    // Criar o gráfico
+    const disciplinas = dados.disciplinas || [];
 
     new Chart(canvas, {
-
         type: "bar",
-
         data: {
-            labels: nomes,
-
-            datasets: [{
-                label: "Média",
-
-                data: medias,
-
-                backgroundColor: "rgba(69, 104, 220, 0.75)",
-
-                borderColor: "#4568dc",
-
+            labels: ["1º Bimestre", "2º Bimestre", "3º Bimestre", "4º Bimestre"],
+            datasets: disciplinas.map(d => ({
+                label: d.nome,
+                data: d.bimestres.map(b => b.media),
                 borderWidth: 1,
-
-                borderRadius: 8
-            }]
+                borderRadius: 5
+            }))
         },
-
         options: {
-
             responsive: true,
-
             maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    display: false
-                },
-
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            return "Média: " +
-                                context.parsed.y.toLocaleString("pt-BR", {
-                                    minimumFractionDigits: 1,
-                                    maximumFractionDigits: 1
-                                });
-                        }
-                    }
-                }
-            },
-
+            spanGaps: false,
             scales: {
-
                 y: {
                     beginAtZero: true,
                     min: 0,
-                    max: 10,
-
-                    ticks: {
-                        stepSize: 2
-                    }
-                },
-
-                x: {
-                    grid: {
-                        display: false
-                    }
+                    max: 10
                 }
             }
         }
@@ -230,231 +79,111 @@ function criarGraficoBimestres(dados) {
 }
 
 function criarGraficoDisciplinas(dados) {
+    const canvas = document.getElementById("graficoDisciplinas");
 
-    // Selecionar o canvas
+    if (!canvas || typeof Chart === "undefined") return;
 
-    let canvas = document.getElementById("graficoDisciplinas");
-
-    if (!canvas) {
-        console.error("Canvas das disciplinas não encontrado!");
-        return;
-    }
-
-    // Verificar se Chart.js está disponível
-
-    if (typeof Chart === "undefined") {
-        console.error("Chart.js não foi carregado!");
-        return;
-    }
-
-    // Verificar os dados recebidos
-
-    if (!Array.isArray(dados.disciplinas)) {
-        console.error("Dados das disciplinas inválidos!");
-        return;
-    }
-
-    // Separar nomes e médias
-
-    let nomes = dados.disciplinas.map(
-        disciplina => disciplina.nome
-    );
-
-    let medias = dados.disciplinas.map(disciplina => {
-
-        if (disciplina.media === null) {
-            return 0;
-        }
-
-        return disciplina.media;
-    });
-
-    // Criar gráfico
+    const disciplinas = dados.disciplinas || [];
 
     new Chart(canvas, {
-
         type: "bar",
-
         data: {
-            labels: nomes,
-
+            labels: disciplinas.map(d => d.nome),
             datasets: [{
                 label: "Média",
-
-                data: medias,
-
-                backgroundColor: "rgba(69, 156, 220, 0.75)",
-
-                borderColor: "#459cdc",
-
+                data: disciplinas.map(d => d.media),
                 borderWidth: 1,
-
                 borderRadius: 8
             }]
         },
-
         options: {
-
             indexAxis: "y",
-
             responsive: true,
-
             maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    display: false
-                }
-            },
-
             scales: {
-
                 x: {
                     beginAtZero: true,
                     min: 0,
-                    max: 10,
-
-                    ticks: {
-                        stepSize: 2
-                    }
-                },
-
-                y: {
-                    grid: {
-                        display: false
-                    }
+                    max: 10
                 }
             }
         }
     });
 }
 
- // MENSAGENS AUTOMÁTICAS DE DESEMPENHO
 
-function atualizarMensagemDesempenho(dados) {
+function atualizarProgressoDisciplinas(dados) {
+    const container = document.getElementById("progressoDisciplinas");
 
-    // Selecionar o elemento HTML
+    if (!container) return;
 
-    let elementoMensagem = document.getElementById("mensagemDesempenho");
+    container.innerHTML = "";
 
-    if (!elementoMensagem) {
-        console.error("Elemento de mensagem não encontrado!");
-        return;
-    }
-
-    // Verificar os pontos recebidos
-
-    let pontos = dados.pontos_acumulados;
-
-    if (
-        typeof pontos !== "number" ||
-        !Number.isFinite(pontos) ||
-        pontos < 0
-    ) {
-        elementoMensagem.textContent =
-            "Não foi possível calcular seu desempenho no momento.";
-        return;
-    }
-
-    // Definir a meta anual
-
-    const meta = 24;
-
-    // Calcular o percentual alcançado
-
-    let percentual = (pontos / meta) * 100;
-
-    // Calcular quantos pontos faltam
-
-    let pontosRestantes = Math.max(meta - pontos, 0);
-
-    // Formatar os valores para exibição
-
-    let pontosFormatados = pontos.toLocaleString("pt-BR", {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
-    });
-
-    let restantesFormatados = pontosRestantes.toLocaleString("pt-BR", {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
-    });
-
-    // Criar mensagem de acordo com o desempenho
-
-    let mensagem = "";
-
-    if (pontos >= meta) {
-
-        mensagem =
-            "Parabéns! Você já atingiu a meta anual de 24 pontos. Continue mantendo seu bom desempenho!";
-
-    } else if (percentual >= 75) {
-
-        mensagem =
-            "Você está próximo de atingir sua meta anual! " +
-            "Já acumulou " + pontosFormatados +
-            " pontos e faltam apenas " + restantesFormatados +
-            " pontos para alcançar os 24 pontos.";
-
-    } else if (pontos > 0) {
-
-        mensagem =
-            "Você já acumulou " + pontosFormatados +
-            " de 24 pontos. Ainda faltam " + restantesFormatados +
-            " pontos para atingir sua meta. Continue acompanhando suas notas!";
-
-    } else {
-
-        mensagem =
-            "Você ainda não possui pontos acumulados. " +
-            "Registre suas avaliações para acompanhar seu desempenho!";
-    }
-
-    // Identificar bimestres sem média registrada
-
-    let bimestresPendentes = [];
-
-    if (Array.isArray(dados.bimestres)) {
-
-        bimestresPendentes = dados.bimestres.filter(
-            bimestre => bimestre.media === null
-        );
-    }
-
-    // Acrescentar informação sobre bimestres pendentes
-
-    if (bimestresPendentes.length > 0) {
-
-        let nomesBimestres = bimestresPendentes.map(
-            bimestre => bimestre.nome
+    dados.disciplinas.forEach(disciplina => {
+        const percentual = Math.min(
+            disciplina.percentual_meta || 0,
+            100
         );
 
-        mensagem +=
-            " Ainda não há média registrada em: " +
-            nomesBimestres.join(", ") + ".";
-    }
+        const card = document.createElement("div");
+        card.className = "progresso-disciplina";
 
-    // Exibir mensagem no HTML
+        const titulo = document.createElement("h3");
+        titulo.textContent = disciplina.nome;
 
-    elementoMensagem.textContent = mensagem;
+        const pontos = document.createElement("p");
+        pontos.textContent =
+            formatarNumero(disciplina.pontos_anuais) + " / 24 pontos";
+
+        const fundo = document.createElement("div");
+        fundo.className = "barra-fundo";
+
+        const barra = document.createElement("div");
+        barra.className = "barra-progresso";
+        barra.style.width = percentual + "%";
+
+        fundo.appendChild(barra);
+
+        const status = document.createElement("p");
+        status.textContent = disciplina.meta_atingida
+            ? "Meta anual atingida"
+            : "Meta ainda não atingida";
+
+        card.append(titulo, pontos, fundo, status);
+
+        container.appendChild(card);
+    });
 }
 
 
+function atualizarMensagemDesempenho(dados) {
+    const elemento = document.getElementById("mensagemDesempenho");
 
-// EXECUTAR ATUALIZAÇÃO DO PAINEL
+    const disciplinas = dados.disciplinas || [];
 
-let dadosDesempenho = obterDadosDesempenho();
+    if (!disciplinas.length) {
+        elemento.textContent =
+            "Cadastre disciplinas e avaliações para acompanhar seu desempenho.";
+        return;
+    }
+
+    const atingidas = disciplinas.filter(d => d.meta_atingida).length;
+
+    const pendentes = disciplinas.length - atingidas;
+
+    elemento.textContent =
+        "Você atingiu a meta anual em " + atingidas +
+        " de " + disciplinas.length + " disciplinas. " +
+        pendentes + " ainda não atingiram a meta de 24 pontos " +
+        "com pelo menos 6 pontos em cada bimestre.";
+}
+
+const dadosDesempenho = obterDadosDesempenho();
 
 if (dadosDesempenho) {
-
-    console.log("Dados recebidos:", dadosDesempenho);
-
     atualizarResumo(dadosDesempenho);
-
     criarGraficoBimestres(dadosDesempenho);
-
     criarGraficoDisciplinas(dadosDesempenho);
-
     atualizarMensagemDesempenho(dadosDesempenho);
+    atualizarProgressoDisciplinas(dadosDesempenho);
 }

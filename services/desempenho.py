@@ -1,23 +1,80 @@
+from flask_login import current_user
+
+from models.disciplinas import Disciplina
+from models.avaliacoes import Avaliacao
+from services.calculos import calcular_desempenho
+
+
 def obter_dados_desempenho():
 
-    return {
-        "media_geral": 7.5,
+    disciplinas = Disciplina.query.filter_by(
+        id_aluno=current_user.id
+    ).all()
 
-        "pontos_acumulados": 15.0,
+    avaliacoes = Avaliacao.query.filter_by(
+        id_usuario=current_user.id
+    ).all()
 
-        "bimestres": [
-            {"nome": "1º Bimestre", "media": 6.5},
-            {"nome": "2º Bimestre", "media": 8.0},
-            {"nome": "3º Bimestre", "media": 7.0},
-            {"nome": "4º Bimestre", "media": None}
-        ],
+    resultados = calcular_desempenho(disciplinas, avaliacoes)
 
-        "disciplinas": [
-            {"nome": "Matemática", "media": 8.5},
-            {"nome": "Português", "media": 7.0},
-            {"nome": "História", "media": 9.0},
-            {"nome": "Geografia", "media": 6.5},
-            {"nome": "Biologia", "media": 7.5},
-            {"nome": "Física", "media": 6.0}
+    medias = [
+        b["media"]
+        for r in resultados
+        for b in r["bimestres"]
+        if b["media"] is not None
+    ]
+
+    media_geral = (
+        round(sum(medias) / len(medias), 2)
+        if medias else None
+    )
+
+    disciplinas_json = []
+    bimestres_json = []
+
+    for resultado in resultados:
+
+        disciplina = resultado["disciplina"]
+
+        medias_disciplina = [
+            b["media"]
+            for b in resultado["bimestres"]
+            if b["media"] is not None
         ]
+
+        media_disciplina = (
+            round(sum(medias_disciplina) / len(medias_disciplina), 2)
+            if medias_disciplina else None
+        )
+
+        disciplinas_json.append({
+            "nome": disciplina.materia,
+            "media": media_disciplina,
+            "pontos_anuais": resultado["pontos_anuais"],
+            "percentual_meta": resultado["percentual_meta"],
+            "meta_atingida": resultado["meta_atingida"],
+            "bimestres": resultado["bimestres"]
+        })
+
+        bimestres_json.append({
+            "nome": disciplina.materia,
+            "medias": [
+                b["media"] for b in resultado["bimestres"]
+            ]
+        })
+
+    pontos_acumulados = (
+        round(
+            sum(r["pontos_anuais"] for r in resultados)
+            / len(resultados),
+            2
+        )
+        if resultados else 0
+    )
+
+    return {
+        "media_geral": media_geral,
+        "pontos_acumulados": pontos_acumulados,
+        "disciplinas": disciplinas_json,
+        "bimestres": bimestres_json
     }

@@ -5,121 +5,231 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Disciplinas | Meu Desempenho</title>
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/disciplinas.css') }}">
 
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/notificacoes.css', v=3) }}">
+        href="{{ url_for('static', filename='css/disciplinas.css') }}">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/notificacoes.css', v=3) }}">
 </head>
 <body>
 
     <div id="notificacoes" aria-live="polite"></div>
-    
+
+    <!-- MENU LATERAL -->
     <aside class="sidebar">
+
         <div class="logo">
             <h2>Meu Desempenho</h2>
         </div>
 
         <nav>
-            <a href="{{ url_for('dashboard.inicio') }}"
-               class="active">
+
+            <a href="{{ url_for('dashboard.inicio') }}" class="active">
                 Início
             </a>
 
-            <a href="{{ url_for('disciplinas.listar') }}"
-              class="MP">
-              Disciplinas
-            </a>
-          
-            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
-              class="active">
-              Desempenho
+            <a href="{{ url_for('disciplinas.listar') }}" class="MP">
+                Disciplinas
             </a>
 
-            <a href="{{ url_for('auth.sair') }}" class="logout">Sair da conta</a>
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" class="active">
+                Desempenho
+            </a>
+
+            <a href="{{ url_for('auth.sair') }}" class="logout">
+                Sair da conta
+            </a>
+
         </nav>
+
     </aside>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="container">
+
         <header class="page-header">
+
             <div>
                 <p class="eyebrow">ÁREA DO ALUNO</p>
 
                 <h1>Minhas disciplinas</h1>
 
                 <p class="subtitle">
-                    Acompanhe suas matérias e suas respectivas médias.
+                    Acompanhe suas matérias, médias e metas escolares.
                 </p>
             </div>
-          
+
             <button type="button" id="abrirModal">
                 + Adicionar disciplina
             </button>
+
         </header>
 
+        <!-- RESUMO -->
         <section class="resumo">
+
             <div class="card-resumo">
                 <h3>Total de disciplinas</h3>
-
                 <p>{{ disciplinas|length }}</p>
             </div>
+
+            <div class="card-resumo">
+                <h3>Média geral</h3>
+
+                <p>
+                    {% if media_geral is not none %}
+                        {{ media_geral }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="card-resumo">
+                <h3>Meta por disciplina</h3>
+                <p>24 pontos</p>
+            </div>
+
         </section>
 
+        <!-- LISTA DE DISCIPLINAS -->
         <section class="disciplinas-section">
+
             <h2>Minhas matérias</h2>
 
-            {% if disciplinas %}
+            {% if resultados %}
 
                 <div class="lista-disciplinas">
 
-                    {% for disciplina in disciplinas %}
-                  
-                  <article class="card-disciplina">
-                    <div class="disciplina-info">
-                      
-                      <h3>{{ disciplina.materia }}</h3>
-                      
-                      <p>
-                        Média atual:
-                        <strong>
-                          {{ disciplina.media|default('Ainda não calculada', true) }}
-                        </strong>
-                      </p>
-                    
-                    </div>
-                    
-                    <div class="acoes-disciplina">
-                      
-                      <!-- BOTÃO VER DETALHES -->
-                      <a href="{{ url_for('disciplinas.detalhes', disciplina_id=disciplina.id_materia) }}"
-                        class="btn-detalhes">
-                        Ver detalhes
-                      </a>
-                      
-                      <!-- BOTÃO EXCLUIR -->
-                      
-                      <form
-                        action="{{ url_for('disciplinas.excluir', disciplina_id=disciplina.id_materia) }}"
-                        method="POST"
-                        onsubmit="return confirm('Tem certeza que deseja excluir esta disciplina?')">
-                        
-                        <button type="submit" class="btn-excluir">
-                          Excluir
-                        </button>
-                      
-                      </form>
-                    
-                    </div>
-                  </article>
-                  
-                  {% endfor %}
-                  
+                    {% for resultado in resultados %}
+
+                        {% set disciplina = resultado.disciplina %}
+
+                        <article class="card-disciplina">
+
+                            <div class="disciplina-info">
+
+                                <h3>
+                                    {{ disciplina.materia }}
+                                </h3>
+
+                                <p>
+                                    Média atual:
+
+                                    <strong>
+                                        {% if disciplina.media_calculada is not none %}
+                                            {{ disciplina.media_calculada }}
+                                        {% else %}
+                                            Ainda não calculada
+                                        {% endif %}
+                                    </strong>
+                                </p>
+
+                                <p>
+                                    Pontos acumulados:
+
+                                    <strong>
+                                        {{ resultado.pontos_anuais }} / 24
+                                    </strong>
+                                </p>
+
+                                <div class="barra-progresso">
+
+                                    <div
+                                        class="progresso-preenchido"
+                                        style="width: {{ resultado.percentual_meta }}%;">
+                                    </div>
+
+                                </div>
+
+                                <p>
+                                    {% if resultado.meta_atingida %}
+                                        Meta anual atingida!
+                                    {% else %}
+                                        Meta anual em andamento.
+                                    {% endif %}
+                                </p>
+
+                            </div>
+
+                            <!-- MÉDIAS POR BIMESTRE -->
+                            <div class="medias-bimestres">
+
+                                {% for bimestre in resultado.bimestres %}
+
+                                    <div class="media-bimestre">
+
+                                        <span>
+                                            {{ bimestre.numero }}º Bimestre
+                                        </span>
+
+                                        <strong>
+                                            {% if bimestre.media is not none %}
+                                                {{ bimestre.media }}
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </strong>
+
+                                        <small>
+                                            {% if bimestre.media is none %}
+                                                Sem avaliações
+                                            {% elif bimestre.media >= 6 %}
+                                                Meta atingida
+                                            {% else %}
+                                                Abaixo de 6
+                                            {% endif %}
+                                        </small>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <!-- AÇÕES -->
+                            <div class="acoes-disciplina">
+
+                                <a
+                                    href="{{ url_for(
+                                        'disciplinas.detalhes',
+                                        disciplina_id=disciplina.id_materia
+                                    ) }}"
+                                    class="btn-detalhes">
+                                    Ver detalhes
+                                </a>
+
+                                <form
+                                    action="{{ url_for(
+                                        'disciplinas.excluir',
+                                        disciplina_id=disciplina.id_materia
+                                    ) }}"
+                                    method="POST"
+                                    onsubmit="return confirm(
+                                        'Tem certeza que deseja excluir esta disciplina e suas avaliações?'
+                                    )">
+
+                                    <button
+                                        type="submit"
+                                        class="btn-excluir">
+                                        Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
                 </div>
 
             {% else %}
 
-                <!-- MENSAGEM QUANDO NÃO EXISTIREM DISCIPLINAS -->
                 <div class="estado-vazio">
+
                     <h3>Nenhuma disciplina cadastrada</h3>
 
                     <p>
@@ -139,9 +249,9 @@
 
     </main>
 
-
     <!-- MODAL PARA ADICIONAR DISCIPLINA -->
     <dialog id="modalDisciplina">
+
         <div class="modal-content">
 
             <h2>Adicionar disciplina</h2>
@@ -150,19 +260,20 @@
                 Informe o nome da disciplina que deseja cadastrar.
             </p>
 
-            <!--
-                O responsável pelo back-end deverá definir
-                a rota que receberá este formulário.
-            -->
-            <form action="{{ url_for('disciplinas.cadastrar') }}" method="POST">
+            <form
+                action="{{ url_for('disciplinas.cadastrar') }}"
+                method="POST">
 
-                <label for="nome">Nome da disciplina</label>
+                <label for="materia">
+                    Nome da disciplina
+                </label>
 
                 <input
                     type="text"
                     id="materia"
                     name="materia"
                     placeholder="Ex.: Matemática"
+                    maxlength="15"
                     required
                 >
 
@@ -175,17 +286,23 @@
                     <button type="button" id="fecharModal">
                         Cancelar
                     </button>
+
                 </div>
+
             </form>
+
         </div>
+
     </dialog>
 
+    <!-- MENSAGENS DO FLASK -->
     <script id="flash-messages" type="application/json">
         {{ get_flashed_messages(with_categories=true)|tojson }}
     </script>
 
+    <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/api.js') }}"></script>
-    
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/disciplinas.js') }}"></script>
