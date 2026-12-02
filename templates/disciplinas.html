@@ -6,9 +6,15 @@
 
     <title>Disciplinas | Meu Desempenho</title>
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/disciplinas.css') }}">
+      href="{{ url_for('static', filename='css/disciplinas.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/notificacoes.css', v=3) }}">
 </head>
 <body>
+
+    <div id="notificacoes" aria-live="polite"></div>
+    
     <aside class="sidebar">
         <div class="logo">
             <h2>Meu Desempenho</h2>
@@ -67,36 +73,47 @@
                 <div class="lista-disciplinas">
 
                     {% for disciplina in disciplinas %}
-
-                        <article class="card-disciplina">
-
-                            <div class="disciplina-info">
-
-                                <h3>{{ disciplina.nome }}</h3>
-
-                                <p>
-                                    Média atual:
-                                    <strong>
-                                        {{ disciplina.media|default('Ainda não calculada', true) }}
-                                    </strong>
-                                </p>
-
-                            </div>
-
-                            <!--
-                                AÇÃO:
-                                Ao clicar, o aluno deve acessar
-                                os detalhes da disciplina e visualizar
-                                suas avaliações e notas.
-
-                                Substituir o # pela rota correta do Flask.
-                            -->
-                            <a href="{{ url_for('disciplinas.detalhes', disciplina_id=disciplina.id) }}" class="btn-detalhes">Ver detalhes
-                            </a>
-                        </article>
                   
-                    {% endfor %}
-
+                  <article class="card-disciplina">
+                    <div class="disciplina-info">
+                      
+                      <h3>{{ disciplina.materia }}</h3>
+                      
+                      <p>
+                        Média atual:
+                        <strong>
+                          {{ disciplina.media|default('Ainda não calculada', true) }}
+                        </strong>
+                      </p>
+                    
+                    </div>
+                    
+                    <div class="acoes-disciplina">
+                      
+                      <!-- BOTÃO VER DETALHES -->
+                      <a href="{{ url_for('disciplinas.detalhes', disciplina_id=disciplina.id_materia) }}"
+                        class="btn-detalhes">
+                        Ver detalhes
+                      </a>
+                      
+                      <!-- BOTÃO EXCLUIR -->
+                      
+                      <form
+                        action="{{ url_for('disciplinas.excluir', disciplina_id=disciplina.id_materia) }}"
+                        method="POST"
+                        onsubmit="return confirm('Tem certeza que deseja excluir esta disciplina?')">
+                        
+                        <button type="submit" class="btn-excluir">
+                          Excluir
+                        </button>
+                      
+                      </form>
+                    
+                    </div>
+                  </article>
+                  
+                  {% endfor %}
+                  
                 </div>
 
             {% else %}
@@ -137,14 +154,14 @@
                 O responsável pelo back-end deverá definir
                 a rota que receberá este formulário.
             -->
-            <form action="#" method="POST">
+            <form action="{{ url_for('disciplinas.cadastrar') }}" method="POST">
 
                 <label for="nome">Nome da disciplina</label>
 
                 <input
                     type="text"
-                    id="nome"
-                    name="nome"
+                    id="materia"
+                    name="materia"
                     placeholder="Ex.: Matemática"
                     required
                 >
@@ -163,11 +180,17 @@
         </div>
     </dialog>
 
+    <script id="flash-messages" type="application/json">
+        {{ get_flashed_messages(with_categories=true)|tojson }}
+    </script>
+
     <script src="{{ url_for('static', filename='js/api.js') }}"></script>
     
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/disciplinas.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/notificacoes.js') }}"></script>
 
 </body>
 </html>

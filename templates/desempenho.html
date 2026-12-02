@@ -24,22 +24,26 @@
         </div>
 
         <nav>
-            <a href="{{ url_for('dashboard.inicio') }}">
-                Início
+            <a href="{{ url_for('dashboard.inicio') }}"
+              class="active">
+              Inicio
+              </a>
+
+            <a href="{{ url_for('disciplinas.listar') }}" 
+              class="active">
+              Disciplinas
             </a>
 
-            <a href="{{ url_for('disciplinas.listar') }}">
-                Disciplinas
+            <a href="{{ url_for('desempenho.pagina_desempenho') }}" 
+              class="MP">
+              Desempenho
             </a>
 
-            <a href="{{ url_for('desempenho.pagina_desempenho') }}" class="active">
-                Desempenho
+            <a href="{{ url_for('auth.sair') }}"
+              class="logout">
+              Sair da conta
             </a>
         </nav>
-
-        <a href="{{ url_for('auth.sair') }}" class="logout">
-            Sair da conta
-        </a>
     </aside>
 
     <main class="container">

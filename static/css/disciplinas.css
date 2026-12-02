@@ -539,6 +539,28 @@ dialog::backdrop {
     }
 }
 
+/* AÇÕES DA DISCIPLINA */
+.acoes-disciplina {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* BOTÃO EXCLUIR */
+.btn-excluir {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-excluir:hover {
+    background: #b02a37;
+}
+
 
 @media (max-width: 450px) {
 
